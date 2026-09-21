@@ -2,6 +2,9 @@ package com.akito_sekuna.drugs.utils;
 
 import com.akito_sekuna.drugs.Main;
 import com.akito_sekuna.drugs.managers.EffectEngine;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Material;
 import org.bukkit.Particle;
 import org.bukkit.entity.Player;
@@ -10,8 +13,10 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -47,7 +52,11 @@ public class DrugEffectListener implements Listener {
             long elapsed = now - playerCooldowns.get(drug);
             if (elapsed < cooldownMs) {
                 long remaining = (cooldownMs - elapsed) / 1000 + 1;
-                player.sendMessage("§cWait §f" + remaining + "s §cbefore using §f" + drug + "§c again.");
+                player.sendMessage(Component.text("Wait ", NamedTextColor.RED)
+                        .append(Component.text(remaining + "s ", NamedTextColor.WHITE))
+                        .append(Component.text("before using ", NamedTextColor.RED))
+                        .append(Component.text(drug, NamedTextColor.WHITE))
+                        .append(Component.text(" again.", NamedTextColor.RED)));
                 return;
             }
         }
@@ -75,11 +84,15 @@ public class DrugEffectListener implements Listener {
 
     private String getDrugName(ItemStack item) {
         if (item == null || !item.hasItemMeta()) return null;
-        if (!item.getItemMeta().hasLore()) return null;
-        return item.getItemMeta().getLore().stream()
-                .filter(line -> line.contains("akitosdrugs:"))
-                .map(line -> line.replace("§8akitosdrugs:", "").trim())
-                .findFirst()
-                .orElse(null);
+        ItemMeta meta = item.getItemMeta();
+        List<Component> lore = meta.lore();
+        if (lore == null) return null;
+        for (Component line : lore) {
+            String plain = PlainTextComponentSerializer.plainText().serialize(line);
+            if (plain.contains("akitosdrugs:")) {
+                return plain.replace("akitosdrugs:", "").trim();
+            }
+        }
+        return null;
     }
 }

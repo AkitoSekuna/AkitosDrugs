@@ -1,6 +1,9 @@
 package com.akito_sekuna.drugs.utils;
 
 import com.akito_sekuna.drugs.Main;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -13,6 +16,8 @@ import java.util.stream.Collectors;
 
 public class DrugMenu {
 
+    public static final Component TITLE = Component.text("Drug Menu", NamedTextColor.DARK_GRAY);
+
     private static final Map<UUID, String> activeTabs = new HashMap<>();
     private static final Map<UUID, String> activeSorts = new HashMap<>();
     private static final String[] SORT_MODES = {"most-recent", "a-z", "most-addictive"};
@@ -20,7 +25,7 @@ public class DrugMenu {
     public static void open(Player player, Main plugin) {
         activeTabs.put(player.getUniqueId(), "illegal");
         activeSorts.put(player.getUniqueId(), "most-recent");
-        Inventory menu = Bukkit.createInventory(null, 54, "§8Drug Menu");
+        Inventory menu = Bukkit.createInventory(null, 54, TITLE);
         fillBorder(menu);
         fillTabs(menu, "illegal");
         fillSortButton(menu, "most-recent");
@@ -49,27 +54,27 @@ public class DrugMenu {
     }
 
     private static void fillBorder(Inventory menu) {
-        ItemStack gray = makePane(Material.GRAY_STAINED_GLASS_PANE, "§8");
+        ItemStack gray = makePane(Material.GRAY_STAINED_GLASS_PANE, Component.empty());
         int[] border = {0,1,2,3,4,5,6,7,8,9,17,18,26,27,35,36,44,45,46,47,48,49,50,51,52,53};
         for (int slot : border) menu.setItem(slot, gray);
     }
 
     private static void fillTabs(Inventory menu, String activeTab) {
-        menu.setItem(46, makePane(activeTab.equals("legal") ? Material.LIME_STAINED_GLASS_PANE : Material.GREEN_STAINED_GLASS_PANE, "§aLegal"));
-        menu.setItem(49, makePane(activeTab.equals("grayzone") ? Material.YELLOW_STAINED_GLASS_PANE : Material.ORANGE_STAINED_GLASS_PANE, "§eGray-zone"));
-        menu.setItem(52, makePane(activeTab.equals("illegal") ? Material.RED_STAINED_GLASS_PANE : Material.BROWN_STAINED_GLASS_PANE, "§cIllegal"));
+        menu.setItem(46, makePane(activeTab.equals("legal") ? Material.LIME_STAINED_GLASS_PANE : Material.GREEN_STAINED_GLASS_PANE, Component.text("Legal", NamedTextColor.GREEN)));
+        menu.setItem(49, makePane(activeTab.equals("grayzone") ? Material.YELLOW_STAINED_GLASS_PANE : Material.ORANGE_STAINED_GLASS_PANE, Component.text("Gray-zone", NamedTextColor.YELLOW)));
+        menu.setItem(52, makePane(activeTab.equals("illegal") ? Material.RED_STAINED_GLASS_PANE : Material.BROWN_STAINED_GLASS_PANE, Component.text("Illegal", NamedTextColor.RED)));
     }
 
     private static void fillSortButton(Inventory menu, String sortMode) {
         ItemStack button = new ItemStack(Material.HOPPER);
         ItemMeta meta = button.getItemMeta();
-        String label = switch (sortMode) {
-            case "a-z" -> "§fSort: §bA-Z";
-            case "most-addictive" -> "§fSort: §cMost Addictive";
-            default -> "§fSort: §7Most Recent";
+        Component label = switch (sortMode) {
+            case "a-z" -> Component.text("Sort: ", NamedTextColor.WHITE).append(Component.text("A-Z", NamedTextColor.AQUA));
+            case "most-addictive" -> Component.text("Sort: ", NamedTextColor.WHITE).append(Component.text("Most Addictive", NamedTextColor.RED));
+            default -> Component.text("Sort: ", NamedTextColor.WHITE).append(Component.text("Most Recent", NamedTextColor.GRAY));
         };
-        meta.setDisplayName(label);
-        meta.setLore(List.of("§7Click to cycle sort mode"));
+        meta.displayName(label);
+        meta.lore(List.of(Component.text("Click to cycle sort mode", NamedTextColor.GRAY)));
         button.setItemMeta(meta);
         menu.setItem(8, button);
     }
@@ -81,11 +86,13 @@ public class DrugMenu {
             if (index >= drugSlots.length) break;
             ItemStack item = new ItemStack(plugin.getSettingsManager().getItem(drug));
             ItemMeta meta = item.getItemMeta();
-            meta.setDisplayName(plugin.getSettingsManager().getDisplayName(drug));
-            List<String> lore = new ArrayList<>(plugin.getSettingsManager().getLore(drug));
-            lore.add("");
-            lore.add("§8akitosdrugs:" + drug);
-            meta.setLore(lore);
+            meta.displayName(LegacyComponentSerializer.legacySection().deserialize(plugin.getSettingsManager().getDisplayName(drug)));
+            List<Component> lore = plugin.getSettingsManager().getLore(drug).stream()
+                    .map(line -> LegacyComponentSerializer.legacySection().deserialize(line))
+                    .collect(Collectors.toList());
+            lore.add(Component.empty());
+            lore.add(Component.text("akitosdrugs:" + drug, NamedTextColor.DARK_GRAY));
+            meta.lore(lore);
             item.setItemMeta(meta);
             menu.setItem(drugSlots[index++], item);
         }
@@ -96,7 +103,7 @@ public class DrugMenu {
                 .filter(drug -> plugin.getSettingsManager().getCategory(drug).equals(tab))
                 .collect(Collectors.toList());
         switch (sortMode) {
-            case "a-z" -> drugs.sort(Comparator.comparing(drug -> plugin.getSettingsManager().getDisplayName(drug).replaceAll("§.", "")));
+            case "a-z" -> drugs.sort(Comparator.comparing(drug -> plugin.getSettingsManager().getDisplayName(drug).replaceAll("\u00a7.", "")));
             case "most-addictive" -> drugs.sort(Comparator.comparingDouble(drug -> -plugin.getSettingsManager().getAddictionPerUse(drug)));
             default -> Collections.reverse(drugs);
         }
@@ -108,10 +115,10 @@ public class DrugMenu {
         for (int slot : drugSlots) menu.setItem(slot, null);
     }
 
-    private static ItemStack makePane(Material material, String name) {
+    private static ItemStack makePane(Material material, Component name) {
         ItemStack pane = new ItemStack(material);
         ItemMeta meta = pane.getItemMeta();
-        meta.setDisplayName(name);
+        meta.displayName(name);
         pane.setItemMeta(meta);
         return pane;
     }

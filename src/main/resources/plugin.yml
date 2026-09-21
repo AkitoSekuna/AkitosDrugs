@@ -1,10 +1,11 @@
 name: AkitosDrugs
-version: 21.2.0
+version: 21.2.3
 main: com.akito_sekuna.drugs.Main
 api-version: '1.21'
 author: Akito_Sekuna
 description: A comprehensive drug mechanics plugin with addiction, withdrawal and unique effects.
 depend: [AkitosCore]
+softdepend: [AkitosLobby]
 
 commands:
   akitosdrugs:

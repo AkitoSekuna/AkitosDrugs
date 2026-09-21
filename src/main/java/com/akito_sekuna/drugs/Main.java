@@ -6,6 +6,7 @@ import com.akito_sekuna.core.api.ICoreAPI;
 import com.akito_sekuna.drugs.addiction.AddictionCommand;
 import com.akito_sekuna.drugs.addiction.AddictionManager;
 import com.akito_sekuna.drugs.managers.EffectEngine;
+import com.akito_sekuna.drugs.managers.EffectsTracker;
 import com.akito_sekuna.drugs.managers.SettingsManager;
 import com.akito_sekuna.drugs.utils.DrugEffectListener;
 import com.akito_sekuna.drugs.utils.DrugMenuListener;
@@ -24,6 +25,7 @@ public class Main extends JavaPlugin implements AkitosAddon {
 
     private AddictionManager addictionManager;
     private SettingsManager settingsManager;
+    private final EffectsTracker effectsTracker = new EffectsTracker();
 
     public static File getPluginFolder() {
         return new File(instance.getServer().getPluginsFolder(), "AkitosPlugins/AkitosDrugs");
@@ -39,6 +41,10 @@ public class Main extends JavaPlugin implements AkitosAddon {
 
     public SettingsManager getSettingsManager() {
         return settingsManager;
+    }
+
+    public EffectsTracker getEffectsTracker() {
+        return effectsTracker;
     }
 
     public ICoreAPI getCoreAPI() {
@@ -60,6 +66,7 @@ public class Main extends JavaPlugin implements AkitosAddon {
     @Override
     public void onCoreReady(ICoreAPI api) {
         this.coreAPI = api;
+        api.getMetrics().registerBarChart("drug_effects_triggered", effectsTracker::getAndReset);
     }
 
     @Override
@@ -88,14 +95,14 @@ public class Main extends JavaPlugin implements AkitosAddon {
             adCmd.setExecutor(new MainCommand(this));
             adCmd.setTabCompleter(new MainTabCompleter(this));
         } else {
-            getLogger().severe("Failed to register 'akitosdrugs' command -- check plugin.yml!");
+            getLogger().severe("Failed to register 'akitosdrugs' command, check plugin.yml!");
         }
 
         PluginCommand addictionCmd = getCommand("addiction");
         if (addictionCmd != null) {
             addictionCmd.setExecutor(new AddictionCommand(this));
         } else {
-            getLogger().severe("Failed to register 'addiction' command -- check plugin.yml!");
+            getLogger().severe("Failed to register 'addiction' command, check plugin.yml!");
         }
 
         getServer().getPluginManager().registerEvents(new DrugMenuListener(this), this);

@@ -1,6 +1,8 @@
 package com.akito_sekuna.drugs.effects;
 
 import com.akito_sekuna.drugs.Main;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.Color;
 import org.bukkit.Particle;
@@ -28,7 +30,7 @@ public class TripEffect {
     public static void activate(Player player, int durationTicks) {
         if (active.containsKey(player.getUniqueId())) return;
 
-        player.sendActionBar("§5The world begins to breathe...");
+        player.sendActionBar(Component.text("The world begins to breathe...", NamedTextColor.DARK_PURPLE));
 
         final int[] remaining = {durationTicks / 20};
         final int[] colorIndex = {0};
@@ -68,7 +70,8 @@ public class TripEffect {
 
             // action bar countdown every 5 ticks
             if (remaining[0] % 5 == 0) {
-                player.sendActionBar("§5Tripping... §7[" + remaining[0] + "s remaining]");
+                player.sendActionBar(Component.text("Tripping... ", NamedTextColor.DARK_PURPLE)
+                        .append(Component.text("[" + remaining[0] + "s remaining]", NamedTextColor.GRAY)));
             }
 
             remaining[0]--;
@@ -84,7 +87,7 @@ public class TripEffect {
 
         Player player = Bukkit.getPlayer(uuid);
         if (player != null && player.isOnline()) {
-            player.sendActionBar("§7The world settles back into itself...");
+            player.sendActionBar(Component.text("The world settles back into itself...", NamedTextColor.GRAY));
         }
     }
 }

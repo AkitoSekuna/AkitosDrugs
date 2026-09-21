@@ -2,6 +2,8 @@ package com.akito_sekuna.drugs.effects;
 
 import com.akito_sekuna.drugs.Main;
 import com.akito_sekuna.drugs.managers.SettingsManager;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -18,7 +20,7 @@ public class InvShuffleEffect {
         List<ItemStack> items = Arrays.asList(contents);
         Collections.shuffle(items);
         player.getInventory().setStorageContents(items.toArray(new ItemStack[0]));
-        player.sendMessage("§cYour thoughts scramble your pockets...");
+        player.sendMessage(Component.text("Your thoughts scramble your pockets...", NamedTextColor.RED));
     }
 
     public static void startSession(Player player, String drug, int durationTicks) {

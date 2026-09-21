@@ -1,6 +1,8 @@
 package com.akito_sekuna.drugs.utils;
 
 import com.akito_sekuna.drugs.Main;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -24,7 +26,7 @@ public class DrugMenuListener implements Listener {
     @EventHandler
     public void onInventoryClick(InventoryClickEvent event) {
         if (!(event.getWhoClicked() instanceof Player player)) return;
-        if (!event.getView().getTitle().equals("§8Drug Menu")) return;
+        if (!event.getView().title().equals(DrugMenu.TITLE)) return;
 
         event.setCancelled(true);
         ItemStack clicked = event.getCurrentItem();
@@ -42,7 +44,7 @@ public class DrugMenuListener implements Listener {
         UUID uuid = player.getUniqueId();
         long now = System.currentTimeMillis();
         if (cooldowns.containsKey(uuid) && now - cooldowns.get(uuid) < COOLDOWN_MS) {
-            player.sendMessage("§cWait a moment!");
+            player.sendMessage(Component.text("Wait a moment!", NamedTextColor.RED));
             return;
         }
         cooldowns.put(uuid, now);

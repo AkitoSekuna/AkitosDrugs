@@ -2,6 +2,8 @@ package com.akito_sekuna.drugs.effects;
 
 import com.akito_sekuna.drugs.Main;
 import io.papermc.paper.datacomponent.item.ResolvableProfile;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.*;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Mannequin;
@@ -41,7 +43,7 @@ public class DissociationEffect {
 
         // activation flash
         player.addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, 40, 1, false, false));
-        player.sendActionBar("§bYou feel yourself leaving your body...");
+        player.sendActionBar(Component.text("You feel yourself leaving your body...", NamedTextColor.AQUA));
 
         // delay actual dissociation by 1 second (blindness flash first)
         Bukkit.getScheduler().runTaskLater(Main.getInstance(), () -> {
@@ -79,7 +81,8 @@ public class DissociationEffect {
                     deactivate(player.getUniqueId());
                     return;
                 }
-                player.sendActionBar("§bDissociated §7[" + remaining[0] + "s remaining]");
+                player.sendActionBar(Component.text("Dissociated ", NamedTextColor.AQUA)
+                        .append(Component.text("[" + remaining[0] + "s remaining]", NamedTextColor.GRAY)));
                 remaining[0]--;
             }, 0L, 20L);
 
@@ -100,7 +103,7 @@ public class DissociationEffect {
         if (player != null && player.isOnline()) {
             // snap back flash
             player.addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, 40, 1, false, false));
-            player.sendActionBar("§bYou return to your body.");
+            player.sendActionBar(Component.text("You return to your body.", NamedTextColor.AQUA));
 
             // tp to mannequin location
             player.teleport(data.mannequin().getLocation());

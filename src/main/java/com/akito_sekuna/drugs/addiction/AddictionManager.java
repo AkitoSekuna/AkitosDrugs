@@ -3,6 +3,9 @@ package com.akito_sekuna.drugs.addiction;
 import com.akito_sekuna.drugs.Main;
 import com.akito_sekuna.drugs.effects.InvShuffleEffect;
 import com.akito_sekuna.drugs.managers.EffectEngine;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.Bukkit;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -70,7 +73,8 @@ public class AddictionManager {
                     org.bukkit.entity.Player player = Bukkit.getPlayer(uuid);
                     if (player != null) {
                         if (newScore <= 0) {
-                            player.sendMessage("§l§aI am no longer addicted to " + drug + ".");
+                            player.sendMessage(Component.text("I am no longer addicted to " + drug + ".", NamedTextColor.GREEN)
+                                    .decorate(TextDecoration.BOLD));
                         } else {
                             EffectEngine.sendCleansingMessage(player, drug, plugin.getSettingsManager());
                         }

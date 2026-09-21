@@ -1,6 +1,8 @@
 package com.akito_sekuna.drugs.effects;
 
 import com.akito_sekuna.drugs.Main;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitTask;
@@ -18,7 +20,7 @@ public class PeaceEffect {
     public static void activate(Player player, int durationTicks) {
         if (active.containsKey(player.getUniqueId())) return;
 
-        player.sendActionBar("§aA profound sense of peace washes over you...");
+        player.sendActionBar(Component.text("A profound sense of peace washes over you...", NamedTextColor.GREEN));
 
         final int[] remaining = {durationTicks / 20};
         BukkitTask task = Bukkit.getScheduler().runTaskTimer(Main.getInstance(), () -> {
@@ -30,7 +32,8 @@ public class PeaceEffect {
                 deactivate(player.getUniqueId());
                 return;
             }
-            player.sendActionBar("§aPeace... §7[" + remaining[0] + "s remaining]");
+            player.sendActionBar(Component.text("Peace... ", NamedTextColor.GREEN)
+                    .append(Component.text("[" + remaining[0] + "s remaining]", NamedTextColor.GRAY)));
             remaining[0]--;
         }, 20L, 20L);
 
@@ -44,7 +47,7 @@ public class PeaceEffect {
 
         Player player = Bukkit.getPlayer(uuid);
         if (player != null && player.isOnline()) {
-            player.sendActionBar("§7The peace fades...");
+            player.sendActionBar(Component.text("The peace fades...", NamedTextColor.GRAY));
         }
     }
 

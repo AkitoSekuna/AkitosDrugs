@@ -477,6 +477,50 @@ drugs:
       - "§aThe numbness is fading."
       - "§aI think I'm going to be okay."
 
+  amnesia-powder:
+    display-name: "§fAmnesia Powder"
+    item: GLOWSTONE_DUST
+    category: grayzone
+    lore:
+      - "§7A strange, shimmering powder."
+      - "§7Barely addictive."
+      - "§7Wait, what was I doing again?"
+      - "§7Category: §eGray-zone"
+    addiction-per-use: 0.5
+    use-cooldown-seconds: 300
+    message-threshold: 60
+    amnesia-effect:
+      enabled: true
+    particles:
+      type: CLOUD
+      count: 25
+      spread: 0.5
+      speed: 0.05
+    positive-effects:
+      - NIGHT_VISION,0,200
+      - SLOW_FALLING,0,200
+    negative-effects:
+      - NAUSEA,0,80
+      - BLINDNESS,0,20
+    messages-low:
+      - "§bMy mind feels... lighter."
+      - "§bWhat was I worried about again?"
+      - "§bEverything feels new and unfamiliar."
+      - "§bI don't remember walking in here."
+      - "§bIt's like waking up for the first time."
+    messages-high:
+      - "§cI can't remember my own name."
+      - "§cWhere am I supposed to be right now?"
+      - "§cSomething feels missing."
+      - "§cI keep forgetting what I was just doing."
+      - "§cDid I already take this?"
+    messages-cleanse:
+      - "§aIt's all coming back to me now."
+      - "§aMy memory feels sharp again."
+      - "§aI remember everything clearly."
+      - "§aThe fog has completely lifted."
+      - "§aI think I'm okay now."
+
   # --- LEGAL --- #
 
   cigarette:

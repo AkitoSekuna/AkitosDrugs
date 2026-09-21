@@ -1,6 +1,8 @@
 package com.akito_sekuna.drugs.managers;
 
+import com.akito_sekuna.drugs.Main;
 import com.akito_sekuna.drugs.effects.*;
+import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffect;
 
@@ -21,16 +23,36 @@ public class EffectEngine {
             player.addPotionEffect(new PotionEffect(effect.type(), duration, effect.amplifier(), false, true));
         }
 
-        if (settings.isDissociationEnabled(drug)) DissociationEffect.activate(player, settings.getDissociationDuration(drug));
-        if (settings.isPeaceEnabled(drug)) PeaceEffect.activate(player, settings.getPeaceDuration(drug));
-        if (settings.isAuraEnabled(drug)) AuraEffect.trigger(player, drug, settings);
-        if (settings.isTripEnabled(drug)) TripEffect.activate(player, settings.getTripDuration(drug));
-        if (settings.isInvShuffleEnabled(drug)) InvShuffleEffect.startSession(player, drug, settings.getTripDuration(drug));
+        if (settings.isDissociationEnabled(drug)) {
+            DissociationEffect.activate(player, settings.getDissociationDuration(drug));
+            Main.getInstance().getEffectsTracker().record("dissociation");
+        }
+        if (settings.isPeaceEnabled(drug)) {
+            PeaceEffect.activate(player, settings.getPeaceDuration(drug));
+            Main.getInstance().getEffectsTracker().record("peace");
+        }
+        if (settings.isAuraEnabled(drug)) {
+            AuraEffect.trigger(player, drug, settings);
+            Main.getInstance().getEffectsTracker().record("aura");
+        }
+        if (settings.isTripEnabled(drug)) {
+            TripEffect.activate(player, settings.getTripDuration(drug));
+            Main.getInstance().getEffectsTracker().record("trip");
+        }
+        if (settings.isInvShuffleEnabled(drug)) {
+            InvShuffleEffect.startSession(player, drug, settings.getTripDuration(drug));
+            Main.getInstance().getEffectsTracker().record("inv-shuffle");
+        }
         if (settings.isTeleportEffectEnabled(drug)) {
             double threshold = settings.getTeleportChanceThreshold(drug);
             if (threshold == 0 || TeleportEffect.shouldTrigger(drug, score, settings)) {
                 TeleportEffect.trigger(player, drug, settings);
+                Main.getInstance().getEffectsTracker().record("teleport");
             }
+        }
+        if (settings.isAmnesiaEffectEnabled(drug)) {
+            AmnesiaEffect.trigger(player);
+            Main.getInstance().getEffectsTracker().record("amnesia");
         }
     }
 
@@ -50,7 +72,7 @@ public class EffectEngine {
         int threshold = settings.getMessageThreshold(drug);
         List<String> pool = score >= threshold ? settings.getMessagesHigh(drug) : settings.getMessagesLow(drug);
         if (pool.isEmpty()) return;
-        player.sendMessage(pool.get(RANDOM.nextInt(pool.size())));
+        player.sendMessage(LegacyComponentSerializer.legacySection().deserialize(pool.get(RANDOM.nextInt(pool.size()))));
     }
 
     public static void clearNegatives(Player player, String drug, SettingsManager settings) {
@@ -62,6 +84,6 @@ public class EffectEngine {
     public static void sendCleansingMessage(Player player, String drug, SettingsManager settings) {
         List<String> pool = settings.getMessagesCleanse(drug);
         if (pool.isEmpty()) return;
-        player.sendMessage(pool.get(RANDOM.nextInt(pool.size())));
+        player.sendMessage(LegacyComponentSerializer.legacySection().deserialize(pool.get(RANDOM.nextInt(pool.size()))));
     }
 }

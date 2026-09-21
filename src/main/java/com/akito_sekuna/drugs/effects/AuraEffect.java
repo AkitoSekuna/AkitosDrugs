@@ -2,6 +2,8 @@ package com.akito_sekuna.drugs.effects;
 
 import com.akito_sekuna.drugs.managers.DrugEffect;
 import com.akito_sekuna.drugs.managers.SettingsManager;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffect;
 
@@ -24,9 +26,10 @@ public class AuraEffect {
                         ));
                         displaySeconds = effect.baseDuration() / 20;
                     }
-                    nearby.sendMessage("§dYou feel a warm wave of energy from nearby...");
+                    nearby.sendMessage(Component.text("You feel a warm wave of energy from nearby...", NamedTextColor.LIGHT_PURPLE));
                     final int seconds = displaySeconds;
-                    nearby.sendActionBar("§dSomeone's energy is washing over you... §7[" + seconds + "s]");
+                    nearby.sendActionBar(Component.text("Someone's energy is washing over you... ", NamedTextColor.LIGHT_PURPLE)
+                            .append(Component.text("[" + seconds + "s]", NamedTextColor.GRAY)));
                 });
     }
 }

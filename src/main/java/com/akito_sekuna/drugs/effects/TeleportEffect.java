@@ -2,6 +2,8 @@ package com.akito_sekuna.drugs.effects;
 
 import com.akito_sekuna.drugs.managers.SettingsManager;
 import com.akito_sekuna.drugs.utils.LocationUtil;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffect;
@@ -34,7 +36,7 @@ public class TeleportEffect {
         }
 
         player.teleport(safe);
-        player.sendActionBar("§cReality slips away...");
+        player.sendActionBar(Component.text("Reality slips away...", NamedTextColor.RED));
     }
 
     public static boolean shouldTrigger(String drug, double score, SettingsManager settings) {

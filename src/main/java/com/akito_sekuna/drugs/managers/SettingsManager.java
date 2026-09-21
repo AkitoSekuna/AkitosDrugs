@@ -2,6 +2,8 @@ package com.akito_sekuna.drugs.managers;
 
 import com.akito_sekuna.drugs.Main;
 import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
+import org.bukkit.Registry;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.potion.PotionEffectType;
@@ -66,6 +68,7 @@ public class SettingsManager {
     public boolean isInvShuffleEnabled(String drug) { return config.getBoolean("drugs." + drug + ".inv-shuffle.enabled", false); }
     public int getInvShuffleInterval(String drug) { return config.getInt("drugs." + drug + ".inv-shuffle.interval-seconds", 30); }
     public boolean isTeleportEffectEnabled(String drug) { return config.getBoolean("drugs." + drug + ".teleport-effect.enabled", false); }
+    public boolean isAmnesiaEffectEnabled(String drug) { return config.getBoolean("drugs." + drug + ".amnesia-effect.enabled", false); }
     public int getTeleportRadius(String drug) { return config.getInt("drugs." + drug + ".teleport-effect.tp-radius", 10); }
     public boolean isCameraRotationEnabled(String drug) { return config.getBoolean("drugs." + drug + ".teleport-effect.camera-rotation", false); }
     public boolean isTeleportInvShuffle(String drug) { return config.getBoolean("drugs." + drug + ".teleport-effect.inv-shuffle", false); }
@@ -90,7 +93,7 @@ public class SettingsManager {
             String[] parts = entry.split(",");
             if (parts.length != 3) continue;
             try {
-                PotionEffectType type = PotionEffectType.getByName(parts[0].trim());
+                PotionEffectType type = Registry.EFFECT.get(NamespacedKey.minecraft(parts[0].trim().toLowerCase(Locale.ROOT)));
                 int amplifier = Integer.parseInt(parts[1].trim());
                 int baseDuration = Integer.parseInt(parts[2].trim());
                 if (type != null) effects.add(new DrugEffect(type, amplifier, baseDuration));
