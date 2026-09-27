@@ -11,7 +11,7 @@ A comprehensive drug mechanics plugin with addiction, withdrawal, and unique per
 ## Installation
 
 1. Install AkitosCore first.
-2. Drop `AkitosDrugs-21.2.2.jar` into your `plugins/` folder.
+2. Drop `AkitosDrugs-21.2.3.jar` into your `plugins/` folder.
 3. Restart the server.
 4. Configure `AkitosPlugins/AkitosDrugs/settings.yml`.
 
