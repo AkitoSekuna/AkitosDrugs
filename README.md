@@ -12,7 +12,7 @@ A comprehensive drug mechanics plugin with addiction, withdrawal, and unique per
 ## Installation
 
 1. Install AkitosCore first.
-2. Drop `AkitosDrugs-21.2.5.jar` into your `plugins/` folder.
+2. Drop `AkitosDrugs-21.2.6.jar` into your `plugins/` folder.
 3. Restart the server.
 4. Configure `AkitosPlugins/AkitosDrugs/settings.yml`.
 
@@ -81,6 +81,10 @@ Withdrawal and decay behavior is global, set once under `addiction:` in `setting
 ## Item identity
 
 A drug item's identity is a server-side `PersistentDataContainer` tag, set when the item is created in the drug menu, not the visible lore text. The lore line (`akitosdrugs:<drug>`) stays purely cosmetic. Drug items created before this change have no tag and won't trigger their effect until migrated: `/ad migrate [world]` scans loaded chunks (chests, barrels, shulkers, hoppers, dispensers, and dropped items) and tags anything matching the old lore pattern; players are also migrated automatically the next time they join, covering their inventory and ender chest. Re-run `/ad migrate` as more of the world loads, it only reaches chunks that are currently loaded.
+
+## Dissociation and saved inventories
+
+While a player is dissociated, their inventory is kept in `AkitosPlugins/AkitosDrugs/dissociation-tmp.yml`. The timer keeps running if they disconnect: returning before it ends continues the effect, returning later gives everything back on join. The entry is removed once the player has been online for a full minute after getting their items back. Do not delete this file while players are listed in it.
 
 ## Adding custom drugs
 

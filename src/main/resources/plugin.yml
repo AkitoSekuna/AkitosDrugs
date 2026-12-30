@@ -1,5 +1,5 @@
 name: AkitosDrugs
-version: 21.2.5
+version: 21.2.6
 main: com.akito_sekuna.drugs.Main
 api-version: '1.21'
 author: Akito_Sekuna

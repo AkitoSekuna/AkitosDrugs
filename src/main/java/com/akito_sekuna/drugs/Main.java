@@ -5,9 +5,12 @@ import com.akito_sekuna.core.ReloadReason;
 import com.akito_sekuna.core.api.ICoreAPI;
 import com.akito_sekuna.drugs.addiction.AddictionCommand;
 import com.akito_sekuna.drugs.addiction.AddictionManager;
+import com.akito_sekuna.drugs.effects.DissociationEffect;
+import com.akito_sekuna.drugs.managers.DissociationStore;
 import com.akito_sekuna.drugs.managers.EffectEngine;
 import com.akito_sekuna.drugs.managers.EffectsTracker;
 import com.akito_sekuna.drugs.managers.SettingsManager;
+import com.akito_sekuna.drugs.utils.DissociationListener;
 import com.akito_sekuna.drugs.utils.DrugEffectListener;
 import com.akito_sekuna.drugs.utils.DrugMenuListener;
 import com.akito_sekuna.drugs.utils.DrugMigrationListener;
@@ -26,6 +29,7 @@ public class Main extends JavaPlugin implements AkitosAddon {
 
     private AddictionManager addictionManager;
     private SettingsManager settingsManager;
+    private DissociationStore dissociationStore;
     private final EffectsTracker effectsTracker = new EffectsTracker();
 
     public static File getPluginFolder() {
@@ -42,6 +46,10 @@ public class Main extends JavaPlugin implements AkitosAddon {
 
     public SettingsManager getSettingsManager() {
         return settingsManager;
+    }
+
+    public DissociationStore getDissociationStore() {
+        return dissociationStore;
     }
 
     public EffectsTracker getEffectsTracker() {
@@ -90,6 +98,7 @@ public class Main extends JavaPlugin implements AkitosAddon {
 
         addictionManager = new AddictionManager(this);
         settingsManager = new SettingsManager(this);
+        dissociationStore = new DissociationStore(this);
 
         PluginCommand adCmd = getCommand("akitosdrugs");
         if (adCmd != null) {
@@ -110,6 +119,8 @@ public class Main extends JavaPlugin implements AkitosAddon {
         getServer().getPluginManager().registerEvents(new DrugEffectListener(this), this);
         getServer().getPluginManager().registerEvents(new PeaceEffectListener(), this);
         getServer().getPluginManager().registerEvents(new DrugMigrationListener(this), this);
+        getServer().getPluginManager().registerEvents(new DissociationListener(), this);
+        Bukkit.getOnlinePlayers().forEach(DissociationEffect::resume); // plugin reload with players online
 
         long decayInterval = settingsManager.getDecayInterval() * 20L;
         Bukkit.getScheduler().runTaskTimer(this, () ->
@@ -130,6 +141,7 @@ public class Main extends JavaPlugin implements AkitosAddon {
 
     @Override
     public void onDisable() {
+        DissociationEffect.suspendAll();
         getLogger().info("AkitosDrugs disabled!");
     }
 }
