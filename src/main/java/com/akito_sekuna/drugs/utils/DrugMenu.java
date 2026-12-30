@@ -84,16 +84,8 @@ public class DrugMenu {
         int index = 0;
         for (String drug : getSortedDrugs(tab, sortMode, plugin)) {
             if (index >= drugSlots.length) break;
-            ItemStack item = new ItemStack(plugin.getSettingsManager().getItem(drug));
-            ItemMeta meta = item.getItemMeta();
-            meta.displayName(LegacyComponentSerializer.legacySection().deserialize(plugin.getSettingsManager().getDisplayName(drug)));
-            List<Component> lore = plugin.getSettingsManager().getLore(drug).stream()
-                    .map(line -> LegacyComponentSerializer.legacySection().deserialize(line))
-                    .collect(Collectors.toList());
-            lore.add(Component.empty());
-            lore.add(Component.text("akitosdrugs:" + drug, NamedTextColor.DARK_GRAY));
-            meta.lore(lore);
-            item.setItemMeta(meta);
+            ItemStack item = DrugItemUtil.create(plugin, drug);
+            if (item == null) continue;
             menu.setItem(drugSlots[index++], item);
         }
     }

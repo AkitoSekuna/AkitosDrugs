@@ -10,6 +10,7 @@ import com.akito_sekuna.drugs.managers.EffectsTracker;
 import com.akito_sekuna.drugs.managers.SettingsManager;
 import com.akito_sekuna.drugs.utils.DrugEffectListener;
 import com.akito_sekuna.drugs.utils.DrugMenuListener;
+import com.akito_sekuna.drugs.utils.DrugMigrationListener;
 import com.akito_sekuna.drugs.utils.PeaceEffectListener;
 import org.bukkit.Bukkit;
 import org.bukkit.command.PluginCommand;
@@ -108,6 +109,7 @@ public class Main extends JavaPlugin implements AkitosAddon {
         getServer().getPluginManager().registerEvents(new DrugMenuListener(this), this);
         getServer().getPluginManager().registerEvents(new DrugEffectListener(this), this);
         getServer().getPluginManager().registerEvents(new PeaceEffectListener(), this);
+        getServer().getPluginManager().registerEvents(new DrugMigrationListener(this), this);
 
         long decayInterval = settingsManager.getDecayInterval() * 20L;
         Bukkit.getScheduler().runTaskTimer(this, () ->

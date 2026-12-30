@@ -33,10 +33,87 @@ public class MainCommand implements CommandExecutor {
             return true;
         }
 
+        if (args[0].equalsIgnoreCase("give")) {
+            if (!sender.hasPermission("akitosdrugs.admin.give")) {
+                sender.sendMessage(Component.text("You don't have permission to do this!", NamedTextColor.RED));
+                return true;
+            }
+            if (args.length < 3 || args.length > 4) { sendHelp(sender); return true; }
+
+            Player target = Bukkit.getPlayer(args[1]);
+            if (target == null) { sender.sendMessage(Component.text("Player not found!", NamedTextColor.RED)); return true; }
+
+            org.bukkit.inventory.ItemStack item = com.akito_sekuna.drugs.utils.DrugItemUtil.create(plugin, args[2]);
+            if (item == null) {
+                sender.sendMessage(Component.text("Unknown drug: ", NamedTextColor.RED).append(Component.text(args[2], NamedTextColor.WHITE)));
+                return true;
+            }
+
+            int amount = 1;
+            if (args.length == 4) {
+                try {
+                    amount = Integer.parseInt(args[3]);
+                } catch (NumberFormatException e) {
+                    sender.sendMessage(Component.text("Invalid amount!", NamedTextColor.RED));
+                    return true;
+                }
+                if (amount < 1 || amount > item.getMaxStackSize()) {
+                    sender.sendMessage(Component.text("Amount must be between 1 and " + item.getMaxStackSize() + ".", NamedTextColor.RED));
+                    return true;
+                }
+            }
+
+            item.setAmount(amount);
+            for (org.bukkit.inventory.ItemStack rest : target.getInventory().addItem(item).values()) {
+                target.getWorld().dropItemNaturally(target.getLocation(), rest);
+            }
+            sender.sendMessage(Component.text("Gave ", NamedTextColor.GREEN)
+                    .append(Component.text(amount + "x " + args[2], NamedTextColor.WHITE))
+                    .append(Component.text(" to ", NamedTextColor.GREEN))
+                    .append(Component.text(target.getName(), NamedTextColor.WHITE))
+                    .append(Component.text(".", NamedTextColor.GREEN)));
+            return true;
+        }
+
         if (args[0].equalsIgnoreCase("drugs")) {
             if (!(sender instanceof Player player)) { sender.sendMessage(Component.text("Players only!")); return true; }
             if (!player.hasPermission("akitosdrugs.admin.drugs")) { player.sendMessage(Component.text("No permission!", NamedTextColor.RED)); return true; }
             DrugMenu.open(player, plugin);
+            return true;
+        }
+
+        if (args[0].equalsIgnoreCase("migrate")) {
+            if (!sender.hasPermission("akitosdrugs.admin.migrate")) {
+                sender.sendMessage(Component.text("You don't have permission to do this!", NamedTextColor.RED));
+                return true;
+            }
+
+            java.util.List<org.bukkit.World> worlds;
+            if (args.length == 2) {
+                org.bukkit.World world = Bukkit.getWorld(args[1]);
+                if (world == null) {
+                    sender.sendMessage(Component.text("Unknown world: ", NamedTextColor.RED).append(Component.text(args[1], NamedTextColor.WHITE)));
+                    return true;
+                }
+                worlds = java.util.List.of(world);
+            } else {
+                worlds = Bukkit.getWorlds();
+            }
+
+            int chunks = 0;
+            int migrated = 0;
+            for (org.bukkit.World world : worlds) {
+                for (org.bukkit.Chunk chunk : world.getLoadedChunks()) {
+                    migrated += com.akito_sekuna.drugs.utils.DrugItemUtil.migrateLoadedChunk(plugin, chunk);
+                    chunks++;
+                }
+            }
+
+            sender.sendMessage(Component.text("Migrated ", NamedTextColor.GREEN)
+                    .append(Component.text(migrated, NamedTextColor.WHITE))
+                    .append(Component.text(" drug item(s) across ", NamedTextColor.GREEN))
+                    .append(Component.text(chunks, NamedTextColor.WHITE))
+                    .append(Component.text(" loaded chunk(s). Only currently loaded chunks are scanned; re-run later as more of the world loads.", NamedTextColor.GREEN)));
             return true;
         }
 
@@ -138,6 +215,8 @@ public class MainCommand implements CommandExecutor {
                 .append(Component.text(" ---", NamedTextColor.DARK_GRAY)));
         sendHelpLine(sender, "/ad reload", "Reload config");
         sendHelpLine(sender, "/ad drugs", "Open drug menu");
+        sendHelpLine(sender, "/ad give <player> <drug> [amount]", "Give a drug item");
+        sendHelpLine(sender, "/ad migrate [world]", "Migrate legacy lore-only drug items in loaded chunks");
         sendHelpLine(sender, "/ad addiction <player>", "View addiction");
         sendHelpLine(sender, "/ad addiction reset <player>", "Reset addiction");
         sendHelpLine(sender, "/ad addiction set <player> <drug> <amount>", "Set addiction");

@@ -728,6 +728,186 @@ drugs:
       - "§aVitamin D especially."
       - "§aYou're doing great."
 
+  # --- HALLOWEEN CANDY --- #
+
+  sugar-rush:
+    display-name: "§6Sugar Rush Candy"
+    item: SWEET_BERRIES
+    category: legal
+    lore:
+      - "§7A neon wrapper and a lot of sugar."
+      - "§6Mildly habit forming."
+      - "§7Trick or treat, but mostly treat."
+      - "§7Category: §aLegal"
+    addiction-per-use: 1.0
+    use-cooldown-seconds: 10
+    message-threshold: 60
+    particles:
+      type: HAPPY_VILLAGER
+      count: 12
+      spread: 0.5
+      speed: 0.05
+    positive-effects:
+      - SPEED,1,200
+      - HASTE,0,200
+    negative-effects:
+      - SLOWNESS,0,100
+      - HUNGER,0,100
+    messages-low:
+      - "§aThe sugar hits and everything gets faster."
+      - "§aI could run a marathon. Probably."
+      - "§aThe wrapper crinkles and the world sparkles."
+      - "§aOne more piece won't hurt."
+    messages-high:
+      - "§cMy hands are sticky and I can't stop."
+      - "§cWhy did I eat the whole bowl?"
+      - "§cThe crash is coming, I can feel it."
+      - "§cI need more candy. Right now."
+    messages-cleanse:
+      - "§aThe sugar craving is fading."
+      - "§aI don't need the whole bowl anymore."
+      - "§aMy teeth thank me."
+      - "§aBack to normal. Mostly."
+
+  ghost-gummy:
+    display-name: "§bGhost Gummy"
+    item: SLIME_BALL
+    category: legal
+    lore:
+      - "§7A gummy that glows faintly in the dark."
+      - "§2Barely habit forming."
+      - "§7It looked at me first."
+      - "§7Category: §aLegal"
+    addiction-per-use: 0.5
+    use-cooldown-seconds: 20
+    message-threshold: 85
+    trip:
+      enabled: true
+      duration: 120
+    particles:
+      type: SOUL
+      count: 20
+      spread: 0.5
+      speed: 0.02
+    positive-effects:
+      - NIGHT_VISION,0,400
+      - SLOW_FALLING,0,400
+    negative-effects:
+      - NAUSEA,0,100
+      - WEAKNESS,0,100
+    messages-low:
+      - "§bThe dark isn't so dark anymore."
+      - "§bI feel light as a ghost."
+      - "§bSomething whispered thanks."
+      - "§bEverything glows a little."
+    messages-high:
+      - "§cThe gummy is still looking at me."
+      - "§cI hear whispers when I chew."
+      - "§cI can't tell what's real."
+      - "§cI need to see the glow again."
+    messages-cleanse:
+      - "§aThe whispering has stopped."
+      - "§aThe shadows are just shadows again."
+      - "§aI feel solid again."
+      - "§aThat was a spooky snack."
+
+  trick-or-treat:
+    display-name: "§5Trick or Treat Toffee"
+    item: COOKIE
+    category: legal
+    lore:
+      - "§7Sweet, unless it isn't."
+      - "§dMildly habit forming."
+      - "§7Sometimes the treat is the trick."
+      - "§7Category: §aLegal"
+    addiction-per-use: 2.0
+    use-cooldown-seconds: 15
+    message-threshold: 70
+    # The trick: a small chance (about 5 percent at first, rising with addiction) to be moved a few
+    # blocks and spun around.
+    teleport-effect:
+      enabled: true
+      chance-threshold: 1
+      tp-radius: 5
+      camera-rotation: true
+      inv-shuffle: false
+      blindness: true
+      nausea: false
+      duration-seconds: 3
+    particles:
+      type: WITCH
+      count: 15
+      spread: 0.4
+      speed: 0.05
+    positive-effects:
+      - REGENERATION,0,100
+      - SATURATION,0,100
+    negative-effects:
+      - HUNGER,0,100
+      - WEAKNESS,0,60
+    messages-low:
+      - "§dTreat! Sweet and chewy."
+      - "§dI got the good one this time."
+      - "§dIt tastes like a surprise."
+      - "§dMaybe I should check for tricks."
+    messages-high:
+      - "§cWas that a trick? I think it was a trick."
+      - "§cThe room is not where I left it."
+      - "§cI need one more, just one."
+      - "§cEvery piece is a gamble now."
+    messages-cleanse:
+      - "§aThe room is staying put again."
+      - "§aNo more tricks for me."
+      - "§aI know which piece is which now."
+      - "§aBack to plain old candy."
+
+  amnesia-lollipop:
+    display-name: "§bAmnesia Lollipop"
+    item: HONEYCOMB
+    category: legal
+    lore:
+      - "§7A swirly lollipop with a faint shimmer."
+      - "§bBarely habit forming."
+      - "§7Wait, did I already visit all of those?"
+      - "§7Category: §aLegal"
+    addiction-per-use: 0.5
+    use-cooldown-seconds: 300
+    message-threshold: 60
+    amnesia-effect:
+      enabled: true
+    # Scrambles the hotbar and inventory once, 8 seconds after eating it. The shuffle session lasts 10
+    # seconds (the default, since there is no trip block), so an 8 second interval scrambles once.
+    inv-shuffle:
+      enabled: true
+      interval-seconds: 8
+      passive-threshold: 70
+    particles:
+      type: CLOUD
+      count: 25
+      spread: 0.5
+      speed: 0.05
+    positive-effects:
+      - NIGHT_VISION,0,200
+      - SLOW_FALLING,0,200
+    negative-effects:
+      - NAUSEA,0,80
+      - BLINDNESS,0,20
+    messages-low:
+      - "§bMy mind feels... swirly."
+      - "§bWhat was I doing again?"
+      - "§bEverything feels new and unfamiliar."
+      - "§bI forgot what I forgot."
+    messages-high:
+      - "§cI keep forgetting I already took this."
+      - "§cWhere did I leave my head?"
+      - "§cSomething feels missing."
+      - "§cDid I already take this?"
+    messages-cleanse:
+      - "§aIt's all coming back to me now."
+      - "§aMy memory feels sharp again."
+      - "§aThe swirls have stopped."
+      - "§aI think I'm okay now."
+
 addiction:
   decay-rate: 0.5
   decay-interval-seconds: 30

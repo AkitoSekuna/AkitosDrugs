@@ -1,5 +1,5 @@
 name: AkitosDrugs
-version: 21.2.3
+version: 21.2.5
 main: com.akito_sekuna.drugs.Main
 api-version: '1.21'
 author: Akito_Sekuna
@@ -11,7 +11,7 @@ commands:
   akitosdrugs:
     description: AkitosDrugs main command
     aliases: [ad]
-    usage: /akitosdrugs [reload|drugs|addiction|reset|set]
+    usage: /akitosdrugs [reload|drugs|give|addiction|reset|set]
     permission: akitosdrugs.admin
   addiction:
     description: Check your addiction levels
@@ -24,9 +24,15 @@ permissions:
   akitosdrugs.admin.drugs:
     description: Open the drug admin menu
     default: op
+  akitosdrugs.admin.migrate:
+    description: Migrate legacy lore-only drug items to the PersistentDataContainer tag
+    default: op
   akitosdrugs.admin.addiction:
     description: View and modify player addictions
     default: op
   akitosdrugs.admin.reload:
     description: Reload AkitosDrugs config
+    default: op
+  akitosdrugs.admin.give:
+    description: Give a drug item to a player
     default: op

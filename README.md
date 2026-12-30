@@ -7,11 +7,12 @@ A comprehensive drug mechanics plugin with addiction, withdrawal, and unique per
 * Paper 1.21.11+
 * Java 21+
 * AkitosCore v21.2.0+
+* AkitosLobby v21.2.0+ (soft dependency, required only for Amnesia Powder's and Amnesia Lollipop's treasure-head cooldown reset)
 
 ## Installation
 
 1. Install AkitosCore first.
-2. Drop `AkitosDrugs-21.2.3.jar` into your `plugins/` folder.
+2. Drop `AkitosDrugs-21.2.5.jar` into your `plugins/` folder.
 3. Restart the server.
 4. Configure `AkitosPlugins/AkitosDrugs/settings.yml`.
 
@@ -36,6 +37,11 @@ Values below are pulled directly from the default `settings.yml`, `Addiction/use
 | Painkillers | Legal | 1.0 | 5s | |
 | Herbal Cigarette | Legal | 0.0 | 5s | No effect, cosmetic only |
 | Vitamins | Legal | 0.0 | 5s | No effect, cosmetic only |
+| Amnesia Powder | Gray-zone | 0.5 | 300s | Amnesia effect (resets AkitosLobby treasure head cooldowns, requires AkitosLobby) |
+| Sugar Rush Candy | Legal | 1.0 | 10s | Speed and haste, mild crash (Halloween candy) |
+| Ghost Gummy | Legal | 0.5 | 20s | Short trip, night vision (Halloween candy) |
+| Trick or Treat Toffee | Legal | 2.0 | 15s | Small chance of a short teleport (Halloween candy) |
+| Amnesia Lollipop | Legal | 0.5 | 300s | Amnesia effect plus a one-time inventory shuffle (resets AkitosLobby treasure head cooldowns, requires AkitosLobby) (Halloween candy) |
 
 Each drug also defines its own particle effect, a set of positive and negative potion effects applied on use, and three pools of flavor-text messages (`messages-low`, `messages-high`, `messages-cleanse`) sent to the player as their addiction score crosses each drug's own `message-threshold`.
 
@@ -49,6 +55,8 @@ Withdrawal and decay behavior is global, set once under `addiction:` in `setting
 | `/ad` | Show the help menu | `akitosdrugs.admin` |
 | `/ad reload` | Reload `settings.yml` | `akitosdrugs.admin` + `akitosdrugs.admin.reload` |
 | `/ad drugs` | Open the drug admin menu (browse/give any drug) | `akitosdrugs.admin` + `akitosdrugs.admin.drugs` |
+| `/ad give <player> <drug> [amount]` | Give a player a drug item (works from the console too, so other plugins can use it as a reward command) | `akitosdrugs.admin` + `akitosdrugs.admin.give` |
+| `/ad migrate [world]` | Migrate legacy lore-only drug items (from before item identity moved to a PersistentDataContainer tag) in currently loaded chunks, one world or all loaded worlds | `akitosdrugs.admin` + `akitosdrugs.admin.migrate` |
 | `/ad addiction <player>` | View another player's addiction levels | `akitosdrugs.admin` + `akitosdrugs.admin.addiction` |
 | `/ad addiction reset <player>` (or `/ad reset <player>`) | Reset a player's addiction to every drug | `akitosdrugs.admin` + `akitosdrugs.admin.addiction` |
 | `/ad addiction set <player> <drug> <amount>` (or `/ad set <player> <drug> <amount>`) | Set a player's addiction score for one drug directly | `akitosdrugs.admin` + `akitosdrugs.admin.addiction` |
@@ -61,12 +69,18 @@ Withdrawal and decay behavior is global, set once under `addiction:` in `setting
 | --- | --- | --- |
 | `akitosdrugs.admin` | Base access to the `/ad` command | op |
 | `akitosdrugs.admin.drugs` | Open the drug admin menu | op |
+| `akitosdrugs.admin.give` | Give a drug item to a player | op |
+| `akitosdrugs.admin.migrate` | Migrate legacy lore-only drug items to the PersistentDataContainer tag | op |
 | `akitosdrugs.admin.addiction` | View and modify player addictions | op |
 | `akitosdrugs.admin.reload` | Reload config | op |
 
 ## The drug menu
 
 `/ad drugs` opens a 54-slot GUI with three category tabs (Legal, Gray-zone, Illegal) and a cycling sort button with three modes: most recently added, alphabetical, and most addictive first.
+
+## Item identity
+
+A drug item's identity is a server-side `PersistentDataContainer` tag, set when the item is created in the drug menu, not the visible lore text. The lore line (`akitosdrugs:<drug>`) stays purely cosmetic. Drug items created before this change have no tag and won't trigger their effect until migrated: `/ad migrate [world]` scans loaded chunks (chests, barrels, shulkers, hoppers, dispensers, and dropped items) and tags anything matching the old lore pattern; players are also migrated automatically the next time they join, covering their inventory and ender chest. Re-run `/ad migrate` as more of the world loads, it only reaches chunks that are currently loaded.
 
 ## Adding custom drugs
 
@@ -105,3 +119,4 @@ drugs:
 ## Part of the Akitos Plugin Network
 
 * [AkitosCore](https://github.com/AkitoSekuna/AkitosCore) (required)
+* [AkitosLobby](https://github.com/AkitoSekuna/AkitosLobby) (optional, enables Amnesia Powder's treasure-head cooldown reset)

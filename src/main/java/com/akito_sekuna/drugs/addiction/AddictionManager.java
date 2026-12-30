@@ -58,6 +58,9 @@ public class AddictionManager {
 
     public void decayAll(double rate) {
         for (String uuidKey : config.getKeys(false)) {
+            // "cooldowns" is a sibling top-level section (see getCooldown/setCooldown
+            // below), not a player UUID; skip it rather than letting UUID.fromString throw.
+            if (uuidKey.equals("cooldowns")) continue;
             UUID uuid = UUID.fromString(uuidKey);
             for (String drug : config.getConfigurationSection(uuidKey).getKeys(false)) {
                 double current = config.getDouble(uuidKey + "." + drug);
@@ -102,6 +105,18 @@ public class AddictionManager {
 
     public void addScore(UUID uuid, String drug, double amount) {
         setScore(uuid, drug, getScore(uuid, drug) + amount);
+    }
+
+    // Per-drug use cooldowns, kept in the same file as addiction scores under a
+    // separate top-level "cooldowns" section so they never collide with the drug-name
+    // keys getDrugsForPlayer()/decayAll() read directly under each player's UUID.
+    public long getCooldown(UUID uuid, String drug) {
+        return config.getLong("cooldowns." + uuid + "." + drug, 0L);
+    }
+
+    public void setCooldown(UUID uuid, String drug, long timestamp) {
+        config.set("cooldowns." + uuid + "." + drug, timestamp);
+        save();
     }
 
     private void save() {
