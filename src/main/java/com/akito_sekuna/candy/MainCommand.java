@@ -88,10 +88,7 @@ public class MainCommand implements CommandExecutor {
             if (args.length == 2) {
                 Player target = Bukkit.getPlayer(args[1]);
                 if (target == null) { player.sendMessage(Component.text("Player not found!", NamedTextColor.RED)); return true; }
-                player.sendMessage(Component.text("--- ", NamedTextColor.DARK_GRAY)
-                        .append(Component.text(target.getName() + "'s Sweet Tooth", NamedTextColor.RED))
-                        .append(Component.text(" ---", NamedTextColor.DARK_GRAY)));
-                SweetToothCommand.showSweetTooth(player, target.getUniqueId(), plugin);
+                SweetToothCommand.showSweetTooth(player, target.getUniqueId(), target.getName() + "'s Sweet Tooth", plugin);
                 return true;
             }
             if (args.length == 3 && args[1].equalsIgnoreCase("reset")) {

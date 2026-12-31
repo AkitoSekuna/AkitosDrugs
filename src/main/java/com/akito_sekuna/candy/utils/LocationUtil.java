@@ -2,12 +2,22 @@ package com.akito_sekuna.candy.utils;
 
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.block.Block;
+import org.bukkit.block.data.Waterlogged;
 
 import java.util.Random;
+import java.util.Set;
 
 public class LocationUtil {
 
     private static final Random RANDOM = new Random();
+
+    // Passable blocks that would hurt, trap or move the player.
+    private static final Set<Material> UNSAFE = Set.of(
+            Material.FIRE, Material.SOUL_FIRE, Material.POWDER_SNOW, Material.COBWEB,
+            Material.SWEET_BERRY_BUSH, Material.WITHER_ROSE, Material.BUBBLE_COLUMN,
+            Material.KELP, Material.KELP_PLANT, Material.SEAGRASS, Material.TALL_SEAGRASS,
+            Material.NETHER_PORTAL, Material.END_PORTAL, Material.END_GATEWAY);
 
     public static Location findSafeLocation(Location origin, int radius) {
         int attempts = 50;
@@ -23,8 +33,8 @@ public class LocationUtil {
                 Location body = floor.clone().add(0, 2, 0);
 
                 if (floor.getBlock().getType().isSolid()
-                        && head.getBlock().getType() == Material.AIR
-                        && body.getBlock().getType() == Material.AIR) {
+                        && isFree(head.getBlock())
+                        && isFree(body.getBlock())) {
                     head.setPitch(origin.getPitch());
                     head.setYaw(origin.getYaw());
                     return head;
@@ -32,5 +42,11 @@ public class LocationUtil {
             }
         }
         return null;
+    }
+
+    // Snow layers, grass and flowers count as free, liquids and waterlogged blocks do not.
+    private static boolean isFree(Block block) {
+        if (!block.isPassable() || block.isLiquid() || UNSAFE.contains(block.getType())) return false;
+        return !(block.getBlockData() instanceof Waterlogged waterlogged) || !waterlogged.isWaterlogged();
     }
 }

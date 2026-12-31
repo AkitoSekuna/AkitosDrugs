@@ -25,18 +25,18 @@ public class SweetToothCommand implements CommandExecutor {
             sender.sendMessage(Component.text("This command can only be used by players!"));
             return true;
         }
-        showSweetTooth(player, player.getUniqueId(), plugin);
+        showSweetTooth(player, player.getUniqueId(), "Sweet Tooth", plugin);
         return true;
     }
 
-    public static void showSweetTooth(Player viewer, UUID target, Main plugin) {
+    public static void showSweetTooth(Player viewer, UUID target, String title, Main plugin) {
         SweetToothManager manager = plugin.getSweetToothManager();
         if (manager.getCandiesForPlayer(target).isEmpty()) {
             viewer.sendMessage(Component.text("No sweet tooth right now.", NamedTextColor.GREEN));
             return;
         }
         viewer.sendMessage(Component.text("--- ", NamedTextColor.DARK_GRAY)
-                .append(Component.text("Sweet Tooth", NamedTextColor.RED))
+                .append(Component.text(title, NamedTextColor.RED))
                 .append(Component.text(" ---", NamedTextColor.DARK_GRAY)));
         for (String candy : manager.getCandiesForPlayer(target)) {
             double score = manager.getScore(target, candy);

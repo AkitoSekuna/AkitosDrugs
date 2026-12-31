@@ -16,7 +16,7 @@ Install either AkitosCandy or AkitosDrugs, not both. Items and scores do not car
 ## Installation
 
 1. Install AkitosCore first.
-2. Drop `AkitosCandy-21.2.7.jar` into your `plugins/` folder.
+2. Drop `AkitosCandy-21.2.8.jar` into your `plugins/` folder.
 3. Restart the server.
 4. Configure `AkitosPlugins/AkitosCandy/settings.yml`.
 
