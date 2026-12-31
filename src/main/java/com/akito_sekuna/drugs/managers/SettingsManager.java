@@ -76,7 +76,6 @@ public class SettingsManager {
     public boolean isTeleportNausea(String drug) { return config.getBoolean("drugs." + drug + ".teleport-effect.nausea", false); }
     public int getTeleportDuration(String drug) { return config.getInt("drugs." + drug + ".teleport-effect.duration-seconds", 5); }
     public double getTeleportChanceThreshold(String drug) { return config.getDouble("drugs." + drug + ".teleport-effect.chance-threshold", 80); }
-    public int getAuraDuration(String drug) { return config.getInt("drugs." + drug + ".aura.duration", 60); }
     public String getParticleType(String drug) { return config.getString("drugs." + drug + ".particles.type", "SNEEZE"); }
     public int getParticleCount(String drug) { return config.getInt("drugs." + drug + ".particles.count", 30); }
     public double getParticleSpread(String drug) { return config.getDouble("drugs." + drug + ".particles.spread", 0.5); }

@@ -43,6 +43,12 @@ public class AddictionManager {
     }
 
     public void setScore(UUID uuid, String drug, double score) {
+        updateScore(uuid, drug, score);
+        save();
+    }
+
+    // Changes the score in memory only. The caller must call save().
+    private void updateScore(UUID uuid, String drug, double score) {
         double clamped = Math.max(0, Math.min(100, score));
         if (clamped == 0) {
             config.set(uuid + "." + drug, null);
@@ -53,10 +59,10 @@ public class AddictionManager {
         } else {
             config.set(uuid + "." + drug, clamped);
         }
-        save();
     }
 
     public void decayAll(double rate) {
+        boolean changed = false;
         for (String uuidKey : config.getKeys(false)) {
             // "cooldowns" is a sibling top-level section (see getCooldown/setCooldown
             // below), not a player UUID; skip it rather than letting UUID.fromString throw.
@@ -66,7 +72,8 @@ public class AddictionManager {
                 double current = config.getDouble(uuidKey + "." + drug);
                 if (current <= 0) continue;
 
-                setScore(uuid, drug, current - rate);
+                updateScore(uuid, drug, current - rate);
+                changed = true;
                 double newScore = getScore(uuid, drug);
 
                 int oldMilestone = (int) (current / 10);
@@ -91,6 +98,9 @@ public class AddictionManager {
                 }
             }
         }
+        // One save per pass: saving per score rewrote the whole file for every
+        // addicted player and drug in the same tick.
+        if (changed) save();
     }
 
     public void resetPlayer(UUID uuid) {
