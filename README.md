@@ -1,105 +1,90 @@
-﻿# AkitosDrugs
+# AkitosCandy
 
-A comprehensive drug mechanics plugin with addiction, withdrawal, and unique per-drug effects (dissociation, trip, aura, teleport, inventory shuffle, peace). Fully configurable via `settings.yml`, new drugs can be added without touching any code.
+Magic candy with custom effects, and a sugar crash for players who eat too much. Everything is set in `settings.yml`, and new candies can be added without touching any code.
+
+Akito's Candy is a SFW fork of AkitosDrugs, with the same effects and a candy theme.
 
 ## Requirements
 
 * Paper 1.21.11+
 * Java 21+
 * AkitosCore v21.2.0+
-* AkitosLobby v21.2.0+ (soft dependency, required only for Amnesia Powder's and Amnesia Lollipop's treasure-head cooldown reset)
+* AkitosLobby v21.2.0+ (optional, only for the treasure head reset of Forgetful Fizz and Forgetful Lollipop)
+
+Install either AkitosCandy or AkitosDrugs, not both. Items and scores do not carry over between them.
 
 ## Installation
 
 1. Install AkitosCore first.
-2. Drop `AkitosDrugs-21.2.7.jar` into your `plugins/` folder.
+2. Drop `AkitosCandy-21.2.7.jar` into your `plugins/` folder.
 3. Restart the server.
-4. Configure `AkitosPlugins/AkitosDrugs/settings.yml`.
+4. Configure `AkitosPlugins/AkitosCandy/settings.yml`.
 
-## Drugs
+## Candies
 
-Values below are pulled directly from the default `settings.yml`, `Addiction/use` is the score added per use (higher means faster addiction buildup), `Cooldown` is the minimum time between uses of that specific drug.
+`Sugar/use` is the sweet tooth score added each time a player eats the candy. `Cooldown` is the minimum time between two of the same candy.
 
-| Drug | Category | Addiction/use | Cooldown | Notable effect |
-| --- | --- | --- | --- | --- |
-| Heroin | Illegal | 6.0 | 20s | Teleport effect (camera rotation, blindness) |
-| Meth | Illegal | 5.5 | 15s | |
-| Cocaine | Illegal | 4.5 | 5s | |
-| Ketamine | Illegal | 2.5 | 15s | Dissociation |
-| Ecstasy | Illegal | 1.5 | 10s | Peace, aura |
-| Weed | Gray-zone | 2.0 | 11s | Peace |
-| Antidepressants | Gray-zone | 2.0 | 5s | |
-| LSD | Gray-zone | 0.5 | 20s | Trip, inventory shuffle |
-| Shrooms | Gray-zone | 0.5 | 20s | Trip |
-| Salvia | Gray-zone | 0.5 | 30s | Teleport effect |
-| Cigarette | Legal | 4.0 | 5s | |
-| Melatonin | Legal | 1.5 | 5s | |
-| Painkillers | Legal | 1.0 | 5s | |
-| Herbal Cigarette | Legal | 0.0 | 5s | No effect, cosmetic only |
-| Vitamins | Legal | 0.0 | 5s | No effect, cosmetic only |
-| Amnesia Powder | Gray-zone | 0.5 | 300s | Amnesia effect (resets AkitosLobby treasure head cooldowns, requires AkitosLobby) |
-| Sugar Rush Candy | Legal | 1.0 | 10s | Speed and haste, mild crash (Halloween candy) |
-| Ghost Gummy | Legal | 0.5 | 20s | Short trip, night vision (Halloween candy) |
-| Trick or Treat Toffee | Legal | 2.0 | 15s | Small chance of a short teleport (Halloween candy) |
-| Amnesia Lollipop | Legal | 0.5 | 300s | Amnesia effect plus a one-time inventory shuffle (resets AkitosLobby treasure head cooldowns, requires AkitosLobby) (Halloween candy) |
+| Candy | Id | Type | Sugar/use | Cooldown | Special effect |
+| --- | --- | --- | --- | --- | --- |
+| Shadow Licorice | `shadow-licorice` | Sour | 6.0 | 20s | Teleport |
+| Thunder Pop | `thunder-pop` | Sour | 5.5 | 15s |  |
+| Frost Mint | `frost-mint` | Sour | 4.5 | 5s |  |
+| Drift Drop | `drift-drop` | Sour | 2.5 | 15s | Drift (leave your body for a moment) |
+| Harmony Heart | `harmony-heart` | Sour | 1.5 | 10s | Peace, Aura |
+| Kelp Chew | `kelp-chew` | Fizzy | 2.0 | 11s | Peace |
+| Blueberry Bonbon | `blueberry-bonbon` | Fizzy | 2.0 | 5s |  |
+| Fairy Cap Gummy | `fairy-cap` | Fizzy | 0.5 | 20s | Color visions |
+| Rainbow Wafer | `rainbow-wafer` | Fizzy | 0.5 | 20s | Color visions, Inventory shuffle |
+| Blink Mint | `blink-mint` | Fizzy | 0.5 | 30s | Teleport |
+| Forgetful Fizz | `forgetful-fizz` | Fizzy | 0.5 | 300s | Amnesia (resets AkitosLobby treasure head cooldowns, requires AkitosLobby) |
+| Cinnamon Ember | `cinnamon-ember` | Sweet | 4.0 | 5s |  |
+| Trick or Treat Toffee | `trick-or-treat` | Sweet | 2.0 | 15s | Teleport |
+| Lavender Lullaby | `lavender-lullaby` | Sweet | 1.5 | 5s |  |
+| Copper Caramel | `copper-caramel` | Sweet | 1.0 | 5s |  |
+| Sugar Rush Candy | `sugar-rush` | Sweet | 1.0 | 10s |  |
+| Ghost Gummy | `ghost-gummy` | Sweet | 0.5 | 20s | Color visions |
+| Forgetful Lollipop | `forgetful-lollipop` | Sweet | 0.5 | 300s | Inventory shuffle, Amnesia (resets AkitosLobby treasure head cooldowns, requires AkitosLobby) |
+| Sugar-Free Lollipop | `sugar-free-lollipop` | Sweet | 0.0 | 5s | No effect, joke item |
+| Sea Rock Candy | `sea-rock-candy` | Sweet | 0.0 | 5s |  |
 
-Each drug also defines its own particle effect, a set of positive and negative potion effects applied on use, and three pools of flavor-text messages (`messages-low`, `messages-high`, `messages-cleanse`) sent to the player as their addiction score crosses each drug's own `message-threshold`.
+Each candy also has its own particles, positive and negative potion effects, and three pools of messages (`messages-low`, `messages-high`, `messages-recovery`).
 
-Withdrawal and decay behavior is global, set once under `addiction:` in `settings.yml` (`decay-rate`, `decay-interval-seconds`, `withdrawal-interval-seconds`, plus scaling factors for how addiction severity affects effect strength), not per drug.
+## Sweet tooth and sugar crash
+
+Eating candy raises a sweet tooth score from 0 to 100 for that candy. The higher the score, the shorter the good effects and the stronger the sugar crash. The score goes down by itself over time. The global values are under `sweet-tooth:` in `settings.yml` (`decay-rate`, `decay-interval-seconds`, `crash-interval-seconds` and two scaling factors).
 
 ## Commands
 
 | Command | Description | Permission |
 | --- | --- | --- |
-| `/addiction` | View your own current addiction levels | none |
-| `/ad` | Show the help menu | `akitosdrugs.admin` |
-| `/ad reload` | Reload `settings.yml` | `akitosdrugs.admin` + `akitosdrugs.admin.reload` |
-| `/ad drugs` | Open the drug admin menu (browse/give any drug) | `akitosdrugs.admin` + `akitosdrugs.admin.drugs` |
-| `/ad give <player> <drug> [amount]` | Give a player a drug item (works from the console too, so other plugins can use it as a reward command) | `akitosdrugs.admin` + `akitosdrugs.admin.give` |
-| `/ad migrate [world]` | Migrate legacy lore-only drug items (from before item identity moved to a PersistentDataContainer tag) in currently loaded chunks, one world or all loaded worlds | `akitosdrugs.admin` + `akitosdrugs.admin.migrate` |
-| `/ad addiction <player>` | View another player's addiction levels | `akitosdrugs.admin` + `akitosdrugs.admin.addiction` |
-| `/ad addiction reset <player>` (or `/ad reset <player>`) | Reset a player's addiction to every drug | `akitosdrugs.admin` + `akitosdrugs.admin.addiction` |
-| `/ad addiction set <player> <drug> <amount>` (or `/ad set <player> <drug> <amount>`) | Set a player's addiction score for one drug directly | `akitosdrugs.admin` + `akitosdrugs.admin.addiction` |
+| `/sweettooth` | View your own sweet tooth scores | none |
+| `/candy` | Show the help menu | `akitoscandy.admin` |
+| `/candy reload` | Reload `settings.yml` | `akitoscandy.admin.reload` |
+| `/candy menu` | Open the candy admin menu | `akitoscandy.admin.menu` |
+| `/candy give <player> <candy> [amount]` | Give a candy, also from the console | `akitoscandy.admin.give` |
+| `/candy sweettooth <player>` | View a player's scores | `akitoscandy.admin.sweettooth` |
+| `/candy reset <player>` | Reset a player's scores | `akitoscandy.admin.sweettooth` |
+| `/candy set <player> <candy> <amount>` | Set one score | `akitoscandy.admin.sweettooth` |
 
-`akitosdrugs.admin` gates the `/ad` command itself (declared in `plugin.yml`), the four sub-permissions below it give finer control over which admin subcommands a given staff member can use once they have base access. `/addiction` is a separate top-level command with no permission requirement, any player can check their own addiction levels.
+Every `/candy` command also needs `akitoscandy.admin`. All permissions default to op.
 
-## Permissions
+## Drift and saved inventories
 
-| Permission | Description | Default |
-| --- | --- | --- |
-| `akitosdrugs.admin` | Base access to the `/ad` command | op |
-| `akitosdrugs.admin.drugs` | Open the drug admin menu | op |
-| `akitosdrugs.admin.give` | Give a drug item to a player | op |
-| `akitosdrugs.admin.migrate` | Migrate legacy lore-only drug items to the PersistentDataContainer tag | op |
-| `akitosdrugs.admin.addiction` | View and modify player addictions | op |
-| `akitosdrugs.admin.reload` | Reload config | op |
+While a player is drifting, their inventory is kept in `AkitosPlugins/AkitosCandy/drift-tmp.yml`. The timer keeps running if they disconnect, and they get everything back on join. Do not delete this file while players are listed in it.
 
-## The drug menu
+## Adding your own candy
 
-`/ad drugs` opens a 54-slot GUI with three category tabs (Legal, Gray-zone, Illegal) and a cycling sort button with three modes: most recently added, alphabetical, and most addictive first.
-
-## Item identity
-
-A drug item's identity is a server-side `PersistentDataContainer` tag, set when the item is created in the drug menu, not the visible lore text. The lore line (`akitosdrugs:<drug>`) stays purely cosmetic. Drug items created before this change have no tag and won't trigger their effect until migrated: `/ad migrate [world]` scans loaded chunks (chests, barrels, shulkers, hoppers, dispensers, and dropped items) and tags anything matching the old lore pattern; players are also migrated automatically the next time they join, covering their inventory and ender chest. Re-run `/ad migrate` as more of the world loads, it only reaches chunks that are currently loaded.
-
-## Dissociation and saved inventories
-
-While a player is dissociated, their inventory is kept in `AkitosPlugins/AkitosDrugs/dissociation-tmp.yml`. The timer keeps running if they disconnect: returning before it ends continues the effect, returning later gives everything back on join. The entry is removed once the player has been online for a full minute after getting their items back. Do not delete this file while players are listed in it.
-
-## Adding custom drugs
-
-Add a new entry under `drugs:` in `settings.yml`, no recompilation needed:
+Add an entry under `candies:` in `settings.yml`:
 
 ```yaml
-drugs:
-  mydrug:
-    display-name: "&aMy Drug"
+candies:
+  my-candy:
+    display-name: "§aMy Candy"
     item: SUGAR
-    category: legal
+    category: sweet
     lore:
-      - "&7A custom drug."
-      - "&7Not addictive."
-    addiction-per-use: 1.0
+      - "§7A custom candy."
+    sugar-per-use: 1.0
     use-cooldown-seconds: 30
     message-threshold: 50
     particles:
@@ -111,16 +96,16 @@ drugs:
       - REGENERATION,0,100
     negative-effects: []
     messages-low:
-      - "&aFeeling good."
+      - "§aTasty."
     messages-high:
-      - "&cNeed more."
-    messages-cleanse:
-      - "&aClear headed again."
+      - "§cToo much sugar."
+    messages-recovery:
+      - "§aThat is better."
 ```
 
-`category` must be one of `legal`, `grayzone`, or `illegal`. Effects are listed as `POTION_EFFECT,amplifier,duration-ticks`. The unique mechanics (`dissociation`, `teleport-effect`, `peace`, `aura`, `trip`, `inv-shuffle`) are all optional per-drug blocks, omit them entirely for a drug that shouldn't have one.
+`category` must be `sweet`, `fizzy` or `sour`. Effects are written as `POTION_EFFECT,amplifier,duration-ticks`. The special effects (`drift`, `teleport-effect`, `peace`, `aura`, `dream`, `inv-shuffle`, `amnesia-effect`) are optional blocks.
 
 ## Part of the Akitos Plugin Network
 
 * [AkitosCore](https://github.com/AkitoSekuna/AkitosCore) (required)
-* [AkitosLobby](https://github.com/AkitoSekuna/AkitosLobby) (optional, enables Amnesia Powder's treasure-head cooldown reset)
+* [AkitosLobby](https://github.com/AkitoSekuna/AkitosLobby) (optional)

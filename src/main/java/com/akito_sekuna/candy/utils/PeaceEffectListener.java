@@ -1,6 +1,6 @@
-package com.akito_sekuna.drugs.utils;
+package com.akito_sekuna.candy.utils;
 
-import com.akito_sekuna.drugs.effects.PeaceEffect;
+import com.akito_sekuna.candy.effects.PeaceEffect;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;

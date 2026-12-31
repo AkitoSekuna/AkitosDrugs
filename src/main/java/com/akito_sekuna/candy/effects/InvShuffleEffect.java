@@ -1,7 +1,7 @@
-package com.akito_sekuna.drugs.effects;
+package com.akito_sekuna.candy.effects;
 
-import com.akito_sekuna.drugs.Main;
-import com.akito_sekuna.drugs.managers.SettingsManager;
+import com.akito_sekuna.candy.Main;
+import com.akito_sekuna.candy.managers.SettingsManager;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
@@ -23,11 +23,11 @@ public class InvShuffleEffect {
         player.sendMessage(Component.text("Your thoughts scramble your pockets...", NamedTextColor.RED));
     }
 
-    public static void startSession(Player player, String drug, int durationTicks) {
+    public static void startSession(Player player, String candy, int durationTicks) {
         if (active.containsKey(player.getUniqueId())) return;
 
         SettingsManager settings = Main.getInstance().getSettingsManager();
-        int intervalTicks = settings.getInvShuffleInterval(drug) * 20;
+        int intervalTicks = settings.getInvShuffleInterval(candy) * 20;
 
         BukkitTask task = Bukkit.getScheduler().runTaskTimer(Main.getInstance(), () -> {
             if (!player.isOnline() || !active.containsKey(player.getUniqueId())) {

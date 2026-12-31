@@ -1,6 +1,6 @@
-package com.akito_sekuna.drugs.addiction;
+package com.akito_sekuna.candy.sweettooth;
 
-import com.akito_sekuna.drugs.Main;
+import com.akito_sekuna.candy.Main;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.command.Command;
@@ -11,11 +11,11 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
 
-public class AddictionCommand implements CommandExecutor {
+public class SweetToothCommand implements CommandExecutor {
 
     private final Main plugin;
 
-    public AddictionCommand(Main plugin) {
+    public SweetToothCommand(Main plugin) {
         this.plugin = plugin;
     }
 
@@ -25,22 +25,22 @@ public class AddictionCommand implements CommandExecutor {
             sender.sendMessage(Component.text("This command can only be used by players!"));
             return true;
         }
-        showAddiction(player, player.getUniqueId(), plugin);
+        showSweetTooth(player, player.getUniqueId(), plugin);
         return true;
     }
 
-    public static void showAddiction(Player viewer, UUID target, Main plugin) {
-        AddictionManager manager = plugin.getAddictionManager();
-        if (manager.getDrugsForPlayer(target).isEmpty()) {
-            viewer.sendMessage(Component.text("No active addictions.", NamedTextColor.GREEN));
+    public static void showSweetTooth(Player viewer, UUID target, Main plugin) {
+        SweetToothManager manager = plugin.getSweetToothManager();
+        if (manager.getCandiesForPlayer(target).isEmpty()) {
+            viewer.sendMessage(Component.text("No sweet tooth right now.", NamedTextColor.GREEN));
             return;
         }
         viewer.sendMessage(Component.text("--- ", NamedTextColor.DARK_GRAY)
-                .append(Component.text("Addictions", NamedTextColor.RED))
+                .append(Component.text("Sweet Tooth", NamedTextColor.RED))
                 .append(Component.text(" ---", NamedTextColor.DARK_GRAY)));
-        for (String drug : manager.getDrugsForPlayer(target)) {
-            double score = manager.getScore(target, drug);
-            viewer.sendMessage(Component.text(drug + ": ", NamedTextColor.GRAY)
+        for (String candy : manager.getCandiesForPlayer(target)) {
+            double score = manager.getScore(target, candy);
+            viewer.sendMessage(Component.text(candy + ": ", NamedTextColor.GRAY)
                     .append(Component.text(String.format("%.1f", score), NamedTextColor.RED))
                     .append(Component.text("/100", NamedTextColor.GRAY)));
         }

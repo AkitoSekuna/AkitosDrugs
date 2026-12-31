@@ -1,7 +1,7 @@
-package com.akito_sekuna.drugs.utils;
+package com.akito_sekuna.candy.utils;
 
-import com.akito_sekuna.drugs.Main;
-import com.akito_sekuna.drugs.managers.EffectEngine;
+import com.akito_sekuna.candy.Main;
+import com.akito_sekuna.candy.managers.EffectEngine;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Material;
@@ -15,11 +15,11 @@ import org.bukkit.inventory.ItemStack;
 
 import java.util.UUID;
 
-public class DrugEffectListener implements Listener {
+public class CandyEffectListener implements Listener {
 
     private final Main plugin;
 
-    public DrugEffectListener(Main plugin) {
+    public CandyEffectListener(Main plugin) {
         this.plugin = plugin;
     }
 
@@ -30,33 +30,33 @@ public class DrugEffectListener implements Listener {
 
         Player player = event.getPlayer();
         ItemStack item = player.getInventory().getItemInMainHand();
-        String drug = DrugItemUtil.getDrugId(plugin, item);
-        if (drug == null) return;
+        String candy = CandyItemUtil.getCandyId(plugin, item);
+        if (candy == null) return;
 
         event.setCancelled(true);
 
         UUID uuid = player.getUniqueId();
         long now = System.currentTimeMillis();
-        long cooldownMs = plugin.getSettingsManager().getUseCooldown(drug) * 1000L;
+        long cooldownMs = plugin.getSettingsManager().getUseCooldown(candy) * 1000L;
 
-        // Persisted in AddictionManager's addiction.yml rather than kept in memory here,
+        // Persisted in SweetToothManager's sweet-tooth.yml rather than kept in memory here,
         // so a use-cooldown survives a server restart instead of silently resetting to
         // zero for every player the moment the plugin reloads.
-        long lastUse = plugin.getAddictionManager().getCooldown(uuid, drug);
+        long lastUse = plugin.getSweetToothManager().getCooldown(uuid, candy);
         if (lastUse > 0L) {
             long elapsed = now - lastUse;
             if (elapsed < cooldownMs) {
                 long remaining = (cooldownMs - elapsed) / 1000 + 1;
                 player.sendMessage(Component.text("Wait ", NamedTextColor.RED)
                         .append(Component.text(remaining + "s ", NamedTextColor.WHITE))
-                        .append(Component.text("before using ", NamedTextColor.RED))
-                        .append(Component.text(drug, NamedTextColor.WHITE))
+                        .append(Component.text("before eating ", NamedTextColor.RED))
+                        .append(Component.text(candy, NamedTextColor.WHITE))
                         .append(Component.text(" again.", NamedTextColor.RED)));
                 return;
             }
         }
 
-        plugin.getAddictionManager().setCooldown(uuid, drug, now);
+        plugin.getSweetToothManager().setCooldown(uuid, candy, now);
 
         if (item.getAmount() > 1) {
             item.setAmount(item.getAmount() - 1);
@@ -64,16 +64,16 @@ public class DrugEffectListener implements Listener {
             player.getInventory().setItemInMainHand(new ItemStack(Material.AIR));
         }
 
-        plugin.getAddictionManager().addScore(uuid, drug, plugin.getSettingsManager().getAddictionPerUse(drug));
-        double scoreAfter = plugin.getAddictionManager().getScore(uuid, drug);
+        plugin.getSweetToothManager().addScore(uuid, candy, plugin.getSettingsManager().getSugarPerUse(candy));
+        double scoreAfter = plugin.getSweetToothManager().getScore(uuid, candy);
 
-        EffectEngine.applyPositives(player, drug, scoreAfter, plugin.getSettingsManager());
-        EffectEngine.sendDrugMessages(player, drug, scoreAfter, plugin.getSettingsManager());
+        EffectEngine.applyPositives(player, candy, scoreAfter, plugin.getSettingsManager());
+        EffectEngine.sendCandyMessages(player, candy, scoreAfter, plugin.getSettingsManager());
 
-        Particle particle = Particle.valueOf(plugin.getSettingsManager().getParticleType(drug));
-        int count = plugin.getSettingsManager().getParticleCount(drug);
-        double spread = plugin.getSettingsManager().getParticleSpread(drug);
-        double speed = plugin.getSettingsManager().getParticleSpeed(drug);
+        Particle particle = Particle.valueOf(plugin.getSettingsManager().getParticleType(candy));
+        int count = plugin.getSettingsManager().getParticleCount(candy);
+        double spread = plugin.getSettingsManager().getParticleSpread(candy);
+        double speed = plugin.getSettingsManager().getParticleSpeed(candy);
         player.spawnParticle(particle, player.getLocation().add(0, 1, 0), count, spread, spread, spread, speed);
     }
 }

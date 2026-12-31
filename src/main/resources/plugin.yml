@@ -1,38 +1,35 @@
-name: AkitosDrugs
+name: AkitosCandy
 version: 21.2.7
-main: com.akito_sekuna.drugs.Main
+main: com.akito_sekuna.candy.Main
 api-version: '1.21'
 author: Akito_Sekuna
-description: A comprehensive drug mechanics plugin with addiction, withdrawal and unique effects.
+description: Magic candy with custom effects, and a sugar crash for players who eat too much.
 depend: [AkitosCore]
 softdepend: [AkitosLobby]
 
 commands:
-  akitosdrugs:
-    description: AkitosDrugs main command
-    aliases: [ad]
-    usage: /akitosdrugs [reload|drugs|give|addiction|reset|set]
-    permission: akitosdrugs.admin
-  addiction:
-    description: Check your addiction levels
-    usage: /addiction
+  akitoscandy:
+    description: AkitosCandy main command
+    aliases: [candy]
+    usage: /akitoscandy [reload|menu|give|sweettooth|reset|set]
+    permission: akitoscandy.admin
+  sweettooth:
+    description: Check your sweet tooth levels
+    usage: /sweettooth
 
 permissions:
-  akitosdrugs.admin:
-    description: Access to all AkitosDrugs admin commands
+  akitoscandy.admin:
+    description: Access to all AkitosCandy admin commands
     default: op
-  akitosdrugs.admin.drugs:
-    description: Open the drug admin menu
+  akitoscandy.admin.menu:
+    description: Open the candy admin menu
     default: op
-  akitosdrugs.admin.migrate:
-    description: Migrate legacy lore-only drug items to the PersistentDataContainer tag
+  akitoscandy.admin.sweettooth:
+    description: View and modify player sweet tooth scores
     default: op
-  akitosdrugs.admin.addiction:
-    description: View and modify player addictions
+  akitoscandy.admin.reload:
+    description: Reload AkitosCandy config
     default: op
-  akitosdrugs.admin.reload:
-    description: Reload AkitosDrugs config
-    default: op
-  akitosdrugs.admin.give:
-    description: Give a drug item to a player
+  akitoscandy.admin.give:
+    description: Give a candy item to a player
     default: op

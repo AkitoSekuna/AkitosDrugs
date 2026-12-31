@@ -1,6 +1,6 @@
-package com.akito_sekuna.drugs.effects;
+package com.akito_sekuna.candy.effects;
 
-import com.akito_sekuna.drugs.Main;
+import com.akito_sekuna.candy.Main;
 import com.akito_sekuna.lobby.api.ITreasureCooldownService;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;

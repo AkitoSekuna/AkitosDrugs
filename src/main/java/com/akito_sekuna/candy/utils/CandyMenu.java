@@ -1,6 +1,6 @@
-package com.akito_sekuna.drugs.utils;
+package com.akito_sekuna.candy.utils;
 
-import com.akito_sekuna.drugs.Main;
+import com.akito_sekuna.candy.Main;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
@@ -13,22 +13,22 @@ import org.bukkit.inventory.meta.ItemMeta;
 import java.util.*;
 import java.util.stream.Collectors;
 
-public class DrugMenu {
+public class CandyMenu {
 
-    public static final Component TITLE = Component.text("Drug Menu", NamedTextColor.DARK_GRAY);
+    public static final Component TITLE = Component.text("Candy Menu", NamedTextColor.DARK_GRAY);
 
     private static final Map<UUID, String> activeTabs = new HashMap<>();
     private static final Map<UUID, String> activeSorts = new HashMap<>();
-    private static final String[] SORT_MODES = {"most-recent", "a-z", "most-addictive"};
+    private static final String[] SORT_MODES = {"most-recent", "a-z", "most-sugar"};
 
     public static void open(Player player, Main plugin) {
-        activeTabs.put(player.getUniqueId(), "illegal");
+        activeTabs.put(player.getUniqueId(), "sour");
         activeSorts.put(player.getUniqueId(), "most-recent");
         Inventory menu = Bukkit.createInventory(null, 54, TITLE);
         fillBorder(menu);
-        fillTabs(menu, "illegal");
+        fillTabs(menu, "sour");
         fillSortButton(menu, "most-recent");
-        renderDrugs(menu, "illegal", "most-recent", plugin);
+        renderCandies(menu, "sour", "most-recent", plugin);
         player.openInventory(menu);
     }
 
@@ -36,20 +36,20 @@ public class DrugMenu {
         activeTabs.put(player.getUniqueId(), tab);
         String sort = activeSorts.getOrDefault(player.getUniqueId(), "most-recent");
         Inventory menu = player.getOpenInventory().getTopInventory();
-        clearDrugSlots(menu);
+        clearCandySlots(menu);
         fillTabs(menu, tab);
-        renderDrugs(menu, tab, sort, plugin);
+        renderCandies(menu, tab, sort, plugin);
     }
 
     public static void cycleSort(Player player, Main plugin) {
         String current = activeSorts.getOrDefault(player.getUniqueId(), "most-recent");
         String next = SORT_MODES[(Arrays.asList(SORT_MODES).indexOf(current) + 1) % SORT_MODES.length];
         activeSorts.put(player.getUniqueId(), next);
-        String tab = activeTabs.getOrDefault(player.getUniqueId(), "illegal");
+        String tab = activeTabs.getOrDefault(player.getUniqueId(), "sour");
         Inventory menu = player.getOpenInventory().getTopInventory();
-        clearDrugSlots(menu);
+        clearCandySlots(menu);
         fillSortButton(menu, next);
-        renderDrugs(menu, tab, next, plugin);
+        renderCandies(menu, tab, next, plugin);
     }
 
     private static void fillBorder(Inventory menu) {
@@ -59,9 +59,9 @@ public class DrugMenu {
     }
 
     private static void fillTabs(Inventory menu, String activeTab) {
-        menu.setItem(46, makePane(activeTab.equals("legal") ? Material.LIME_STAINED_GLASS_PANE : Material.GREEN_STAINED_GLASS_PANE, Component.text("Legal", NamedTextColor.GREEN)));
-        menu.setItem(49, makePane(activeTab.equals("grayzone") ? Material.YELLOW_STAINED_GLASS_PANE : Material.ORANGE_STAINED_GLASS_PANE, Component.text("Gray-zone", NamedTextColor.YELLOW)));
-        menu.setItem(52, makePane(activeTab.equals("illegal") ? Material.RED_STAINED_GLASS_PANE : Material.BROWN_STAINED_GLASS_PANE, Component.text("Illegal", NamedTextColor.RED)));
+        menu.setItem(46, makePane(activeTab.equals("sweet") ? Material.LIME_STAINED_GLASS_PANE : Material.GREEN_STAINED_GLASS_PANE, Component.text("Sweet", NamedTextColor.GREEN)));
+        menu.setItem(49, makePane(activeTab.equals("fizzy") ? Material.YELLOW_STAINED_GLASS_PANE : Material.ORANGE_STAINED_GLASS_PANE, Component.text("Fizzy", NamedTextColor.YELLOW)));
+        menu.setItem(52, makePane(activeTab.equals("sour") ? Material.RED_STAINED_GLASS_PANE : Material.BROWN_STAINED_GLASS_PANE, Component.text("Sour", NamedTextColor.RED)));
     }
 
     private static void fillSortButton(Inventory menu, String sortMode) {
@@ -69,7 +69,7 @@ public class DrugMenu {
         ItemMeta meta = button.getItemMeta();
         Component label = switch (sortMode) {
             case "a-z" -> Component.text("Sort: ", NamedTextColor.WHITE).append(Component.text("A-Z", NamedTextColor.AQUA));
-            case "most-addictive" -> Component.text("Sort: ", NamedTextColor.WHITE).append(Component.text("Most Addictive", NamedTextColor.RED));
+            case "most-sugar" -> Component.text("Sort: ", NamedTextColor.WHITE).append(Component.text("Most Sugar", NamedTextColor.RED));
             default -> Component.text("Sort: ", NamedTextColor.WHITE).append(Component.text("Most Recent", NamedTextColor.GRAY));
         };
         meta.displayName(label);
@@ -78,32 +78,32 @@ public class DrugMenu {
         menu.setItem(8, button);
     }
 
-    private static void renderDrugs(Inventory menu, String tab, String sortMode, Main plugin) {
-        int[] drugSlots = {10,11,12,13,14,15,16,19,20,21,22,23,24,25,28,29,30,31,32,33,34};
+    private static void renderCandies(Inventory menu, String tab, String sortMode, Main plugin) {
+        int[] candySlots = {10,11,12,13,14,15,16,19,20,21,22,23,24,25,28,29,30,31,32,33,34};
         int index = 0;
-        for (String drug : getSortedDrugs(tab, sortMode, plugin)) {
-            if (index >= drugSlots.length) break;
-            ItemStack item = DrugItemUtil.create(plugin, drug);
+        for (String candy : getSortedCandies(tab, sortMode, plugin)) {
+            if (index >= candySlots.length) break;
+            ItemStack item = CandyItemUtil.create(plugin, candy);
             if (item == null) continue;
-            menu.setItem(drugSlots[index++], item);
+            menu.setItem(candySlots[index++], item);
         }
     }
 
-    private static List<String> getSortedDrugs(String tab, String sortMode, Main plugin) {
-        List<String> drugs = plugin.getSettingsManager().getDrugNames().stream()
-                .filter(drug -> plugin.getSettingsManager().getCategory(drug).equals(tab))
+    private static List<String> getSortedCandies(String tab, String sortMode, Main plugin) {
+        List<String> candies = plugin.getSettingsManager().getCandyNames().stream()
+                .filter(candy -> plugin.getSettingsManager().getCategory(candy).equals(tab))
                 .collect(Collectors.toList());
         switch (sortMode) {
-            case "a-z" -> drugs.sort(Comparator.comparing(drug -> plugin.getSettingsManager().getDisplayName(drug).replaceAll("\u00a7.", "")));
-            case "most-addictive" -> drugs.sort(Comparator.comparingDouble(drug -> -plugin.getSettingsManager().getAddictionPerUse(drug)));
-            default -> Collections.reverse(drugs);
+            case "a-z" -> candies.sort(Comparator.comparing(candy -> plugin.getSettingsManager().getDisplayName(candy).replaceAll("\u00a7.", "")));
+            case "most-sugar" -> candies.sort(Comparator.comparingDouble(candy -> -plugin.getSettingsManager().getSugarPerUse(candy)));
+            default -> Collections.reverse(candies);
         }
-        return drugs;
+        return candies;
     }
 
-    private static void clearDrugSlots(Inventory menu) {
-        int[] drugSlots = {10,11,12,13,14,15,16,19,20,21,22,23,24,25,28,29,30,31,32,33,34};
-        for (int slot : drugSlots) menu.setItem(slot, null);
+    private static void clearCandySlots(Inventory menu) {
+        int[] candySlots = {10,11,12,13,14,15,16,19,20,21,22,23,24,25,28,29,30,31,32,33,34};
+        for (int slot : candySlots) menu.setItem(slot, null);
     }
 
     private static ItemStack makePane(Material material, Component name) {

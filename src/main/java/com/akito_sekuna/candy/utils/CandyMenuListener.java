@@ -1,6 +1,6 @@
-package com.akito_sekuna.drugs.utils;
+package com.akito_sekuna.candy.utils;
 
-import com.akito_sekuna.drugs.Main;
+import com.akito_sekuna.candy.Main;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.entity.Player;
@@ -13,20 +13,20 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-public class DrugMenuListener implements Listener {
+public class CandyMenuListener implements Listener {
 
     private final Main plugin;
     private final Map<UUID, Long> cooldowns = new HashMap<>();
     private static final long COOLDOWN_MS = 100L;
 
-    public DrugMenuListener(Main plugin) {
+    public CandyMenuListener(Main plugin) {
         this.plugin = plugin;
     }
 
     @EventHandler
     public void onInventoryClick(InventoryClickEvent event) {
         if (!(event.getWhoClicked() instanceof Player player)) return;
-        if (!event.getView().title().equals(DrugMenu.TITLE)) return;
+        if (!event.getView().title().equals(CandyMenu.TITLE)) return;
 
         event.setCancelled(true);
         ItemStack clicked = event.getCurrentItem();
@@ -34,10 +34,10 @@ public class DrugMenuListener implements Listener {
 
         int slot = event.getRawSlot();
 
-        if (slot == 46) { DrugMenu.switchTab(player, "legal", plugin); return; }
-        if (slot == 49) { DrugMenu.switchTab(player, "grayzone", plugin); return; }
-        if (slot == 52) { DrugMenu.switchTab(player, "illegal", plugin); return; }
-        if (slot == 8) { DrugMenu.cycleSort(player, plugin); return; }
+        if (slot == 46) { CandyMenu.switchTab(player, "sweet", plugin); return; }
+        if (slot == 49) { CandyMenu.switchTab(player, "fizzy", plugin); return; }
+        if (slot == 52) { CandyMenu.switchTab(player, "sour", plugin); return; }
+        if (slot == 8) { CandyMenu.cycleSort(player, plugin); return; }
 
         if (clicked.getType().name().contains("STAINED_GLASS_PANE")) return;
 

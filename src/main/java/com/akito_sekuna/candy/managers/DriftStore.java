@@ -1,6 +1,6 @@
-package com.akito_sekuna.drugs.managers;
+package com.akito_sekuna.candy.managers;
 
-import com.akito_sekuna.drugs.Main;
+import com.akito_sekuna.candy.Main;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
@@ -18,29 +18,29 @@ import java.util.Base64;
 import java.util.UUID;
 
 /**
- * Temporary on-disk copy of what a dissociating player was carrying, so a disconnect,
+ * Temporary on-disk copy of what a drifting player was carrying, so a disconnect,
  * crash or restart mid effect cannot lose it. A player is only added when the effect
- * starts, and is removed again by DissociationEffect once the effect is over.
+ * starts, and is removed again by DriftEffect once the effect is over.
  *
  * <p>endsAt is wall-clock time, so the effect keeps counting while the player is offline.
  */
-public class DissociationStore {
+public class DriftStore {
 
     private final Main plugin;
     private final File file;
     private final YamlConfiguration config = new YamlConfiguration();
 
-    public DissociationStore(Main plugin) {
+    public DriftStore(Main plugin) {
         this.plugin = plugin;
-        this.file = new File(Main.getPluginFolder(), "dissociation-tmp.yml");
+        this.file = new File(Main.getPluginFolder(), "drift-tmp.yml");
         if (!file.exists()) return;
         try {
             config.load(file);
         } catch (IOException | InvalidConfigurationException e) {
             // Keep the unreadable file: starting empty would overwrite the saved inventories.
-            File broken = new File(file.getParentFile(), "dissociation-tmp-broken-" + System.currentTimeMillis() + ".yml");
+            File broken = new File(file.getParentFile(), "drift-tmp-broken-" + System.currentTimeMillis() + ".yml");
             boolean moved = file.renameTo(broken);
-            plugin.getLogger().severe("Could not read dissociation-tmp.yml: " + e.getMessage()
+            plugin.getLogger().severe("Could not read drift-tmp.yml: " + e.getMessage()
                     + (moved ? ". Kept it as " + broken.getName() : ". It could not be renamed, back it up now."));
         }
     }
@@ -73,7 +73,7 @@ public class DissociationStore {
             return true;
         } catch (IOException | RuntimeException e) {
             config.set(key, null);
-            plugin.getLogger().severe("Failed to save the inventory of " + uuid + " before dissociation: " + e.getMessage());
+            plugin.getLogger().severe("Failed to save the inventory of " + uuid + " before drifting: " + e.getMessage());
             return false;
         }
     }
@@ -136,7 +136,7 @@ public class DissociationStore {
         try {
             save();
         } catch (IOException e) {
-            plugin.getLogger().severe("Failed to save dissociation-tmp.yml: " + e.getMessage());
+            plugin.getLogger().severe("Failed to save drift-tmp.yml: " + e.getMessage());
         }
     }
 
@@ -144,7 +144,7 @@ public class DissociationStore {
     private void save() throws IOException {
         Path target = file.toPath();
         Files.createDirectories(target.getParent());
-        Path part = target.resolveSibling("dissociation-tmp.yml.part");
+        Path part = target.resolveSibling("drift-tmp.yml.part");
         Files.writeString(part, config.saveToString());
         Files.move(part, target, StandardCopyOption.REPLACE_EXISTING);
     }

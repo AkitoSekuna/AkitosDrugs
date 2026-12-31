@@ -1,4 +1,4 @@
-package com.akito_sekuna.drugs.managers;
+package com.akito_sekuna.candy.managers;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -6,7 +6,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * Counts drug effects triggered by type between bStats reports.
+ * Counts candy effects triggered by type between bStats reports.
  * getAndReset() snapshots and clears the counts.
  */
 public class EffectsTracker {

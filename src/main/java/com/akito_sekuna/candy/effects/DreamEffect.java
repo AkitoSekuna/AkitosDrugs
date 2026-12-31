@@ -1,6 +1,6 @@
-package com.akito_sekuna.drugs.effects;
+package com.akito_sekuna.candy.effects;
 
-import com.akito_sekuna.drugs.Main;
+import com.akito_sekuna.candy.Main;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
@@ -14,11 +14,11 @@ import java.util.Map;
 import java.util.Random;
 import java.util.UUID;
 
-public class TripEffect {
+public class DreamEffect {
 
-    private record TripData(BukkitTask task) {}
+    private record DreamData(BukkitTask task) {}
 
-    private static final Map<UUID, TripData> active = new HashMap<>();
+    private static final Map<UUID, DreamData> active = new HashMap<>();
     private static final Random RANDOM = new Random();
 
     private static final Color[] RAINBOW = {
@@ -30,7 +30,7 @@ public class TripEffect {
     public static void activate(Player player, int durationTicks) {
         if (active.containsKey(player.getUniqueId())) return;
 
-        player.sendActionBar(Component.text("The world begins to breathe...", NamedTextColor.DARK_PURPLE));
+        player.sendActionBar(Component.text("Colors start to swirl...", NamedTextColor.DARK_PURPLE));
 
         final int[] remaining = {durationTicks / 20};
         final int[] colorIndex = {0};
@@ -70,24 +70,24 @@ public class TripEffect {
 
             // action bar countdown every 5 ticks
             if (remaining[0] % 5 == 0) {
-                player.sendActionBar(Component.text("Tripping... ", NamedTextColor.DARK_PURPLE)
+                player.sendActionBar(Component.text("Dreaming... ", NamedTextColor.DARK_PURPLE)
                         .append(Component.text("[" + remaining[0] + "s remaining]", NamedTextColor.GRAY)));
             }
 
             remaining[0]--;
         }, 0L, 20L);
 
-        active.put(player.getUniqueId(), new TripData(task));
+        active.put(player.getUniqueId(), new DreamData(task));
     }
 
     public static void deactivate(UUID uuid) {
-        TripData data = active.remove(uuid);
+        DreamData data = active.remove(uuid);
         if (data == null) return;
         data.task().cancel();
 
         Player player = Bukkit.getPlayer(uuid);
         if (player != null && player.isOnline()) {
-            player.sendActionBar(Component.text("The world settles back into itself...", NamedTextColor.GRAY));
+            player.sendActionBar(Component.text("The colors settle down...", NamedTextColor.GRAY));
         }
     }
 }

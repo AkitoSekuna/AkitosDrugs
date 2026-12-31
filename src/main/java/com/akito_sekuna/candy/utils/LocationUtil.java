@@ -1,4 +1,4 @@
-package com.akito_sekuna.drugs.utils;
+package com.akito_sekuna.candy.utils;
 
 import org.bukkit.Location;
 import org.bukkit.Material;

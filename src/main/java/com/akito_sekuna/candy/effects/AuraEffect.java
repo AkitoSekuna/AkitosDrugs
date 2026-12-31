@@ -1,7 +1,7 @@
-package com.akito_sekuna.drugs.effects;
+package com.akito_sekuna.candy.effects;
 
-import com.akito_sekuna.drugs.managers.DrugEffect;
-import com.akito_sekuna.drugs.managers.SettingsManager;
+import com.akito_sekuna.candy.managers.CandyEffect;
+import com.akito_sekuna.candy.managers.SettingsManager;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.entity.Player;
@@ -11,16 +11,16 @@ import java.util.List;
 
 public class AuraEffect {
 
-    public static void trigger(Player player, String drug, SettingsManager settings) {
-        int radius = settings.getAuraRadius(drug);
-        List<DrugEffect> effects = settings.getAuraEffects(drug);
+    public static void trigger(Player player, String candy, SettingsManager settings) {
+        int radius = settings.getAuraRadius(candy);
+        List<CandyEffect> effects = settings.getAuraEffects(candy);
 
         player.getWorld().getNearbyEntities(player.getLocation(), radius, radius, radius).stream()
                 .filter(e -> e instanceof Player && !e.equals(player))
                 .map(e -> (Player) e)
                 .forEach(nearby -> {
                     int displaySeconds = 0;
-                    for (DrugEffect effect : effects) {
+                    for (CandyEffect effect : effects) {
                         nearby.addPotionEffect(new PotionEffect(
                                 effect.type(), effect.baseDuration(), effect.amplifier(), false, true
                         ));

@@ -1,20 +1,21 @@
-drugs:
+candies:
 
-  # --- HARD DRUGS --- #
-  meth:
+  # --- SOUR CANDY --- #
+
+  thunder-pop:
     use-cooldown-seconds: 15
     message-threshold: 50
-    display-name: "§cMeth"
+    display-name: "§cThunder Pop"
     item: SUGAR
-    category: illegal
+    category: sour
     lore:
-      - "§7A powerful crystalline stimulant."
-      - "§cExtremely addictive."
-      - "§7Stay up for days, they said."
-      - "§7Category: §cIllegal"
-    addiction-per-use: 5.5
+      - "§7A crackling candy full of static."
+      - "§cSugar: extreme"
+      - "§7Crackles all the way down."
+      - "§7Type: §cSour"
+    sugar-per-use: 5.5
     particles:
-      type: SNEEZE
+      type: ELECTRIC_SPARK
       count: 50
       spread: 0.5
       speed: 0.1
@@ -26,39 +27,38 @@ drugs:
       - POISON,2,100
       - WEAKNESS,0,100
     messages-low:
-      - "§cMy heart is racing..."
-      - "§cI feel invincible."
-      - "§cMy mind is razor sharp."
-      - "§cIs it getting hot in here?"
-      - "§cI taste metal."
+      - "§cSparks are dancing on my tongue."
+      - "§cMy hair is standing up."
+      - "§cI could outrun a thunderstorm."
+      - "§cMy boots feel like springs."
+      - "§cEverything tastes like lightning."
     messages-high:
-      - "§cI need more."
-      - "§cMy hands won't stop shaking."
-      - "§cWhen did I last eat..."
-      - "§cJust one more time."
-      - "§cMy reflection doesn't look right."
-    messages-cleanse:
-      - "§aI feel slightly more clear headed..."
-      - "§aThe cravings are becoming manageable."
-      - "§aMy hands are steadier now."
-      - "§aI think I can do this."
-      - "§aThe fog is starting to lift."
+      - "§cThe sugar crash is coming."
+      - "§cMy fingers keep sparking."
+      - "§cI shocked a door handle again."
+      - "§cThe crackling will not stop."
+      - "§cEven my teeth are buzzing."
+    messages-recovery:
+      - "§aThe static is wearing off."
+      - "§aMy hair is lying flat again."
+      - "§aThe crackling is getting quieter."
+      - "§aI touched iron and nothing happened."
+      - "§aThe storm in my stomach has passed."
 
-
-  ketamine:
+  drift-drop:
     use-cooldown-seconds: 15
-    dissociation:
+    drift:
       enabled: true
       duration: 200
-    display-name: "§5Ketamine"
+    display-name: "§5Drift Drop"
     item: QUARTZ
-    category: illegal
+    category: sour
     lore:
-      - "§7A powerful dissociative anaesthetic."
-      - "§5Moderately addictive."
-      - "§7The horse tranquilizer experience."
-      - "§7Category: §cIllegal"
-    addiction-per-use: 2.5
+      - "§7A clear drop that weighs nothing."
+      - "§5Sugar: medium"
+      - "§7Your body stays. You don't."
+      - "§7Type: §cSour"
+    sugar-per-use: 2.5
     particles:
       type: SMOKE
       count: 30
@@ -71,25 +71,25 @@ drugs:
       - MINING_FATIGUE,1,100
     message-threshold: 50
     messages-low:
-      - "§aI feel weightless..."
-      - "§aEverything is so far away."
-      - "§aI'm floating."
-      - "§aThe pain is gone."
-      - "§aI feel nothing and it's beautiful."
+      - "§aI feel light as a cloud."
+      - "§aIs that me down there?"
+      - "§aI am floating."
+      - "§aThe ground let go of me."
+      - "§aI left my boots behind."
     messages-high:
-      - "§cWhere am I..."
-      - "§cI can't remember how I got here."
-      - "§cEverything feels wrong."
-      - "§cI need to find myself."
-      - "§cI'm so lost."
-    messages-cleanse:
-      - "§aReality is coming back."
-      - "§aI feel grounded again."
-      - "§aThe fog is lifting."
-      - "§aI remember who I am."
-      - "§aI'm back."
+      - "§cI drifted too far."
+      - "§cMy feet are not listening."
+      - "§cWhich way is down?"
+      - "§cI should have tied a rope to myself."
+      - "§cThe clouds are getting crowded."
+    messages-recovery:
+      - "§aMy feet found the ground."
+      - "§aI weigh something again."
+      - "§aThe drifting is slowing down."
+      - "§aI am back in my boots."
+      - "§aSolid ground. Lovely."
 
-  heroin:
+  shadow-licorice:
     use-cooldown-seconds: 20
     teleport-effect:
       enabled: true
@@ -100,18 +100,18 @@ drugs:
       blindness: true
       nausea: false
       duration-seconds: 3
-    display-name: "§4Heroin"
+    display-name: "§4Shadow Licorice"
     item:  BLACK_DYE
-    category: illegal
+    category: sour
     lore:
-      - "§7A devastating opioid painkiller."
-      - "§4Devastatingly addictive."
-      - "§7Chasing the dragon since '72."
-      - "§7Category: §cIllegal"
-    addiction-per-use: 6.0
+      - "§7Black licorice from the far side of the moon."
+      - "§4Sugar: extreme"
+      - "§7It knows a shortcut."
+      - "§7Type: §cSour"
+    sugar-per-use: 6.0
     message-threshold: 50
     particles:
-      type: SNEEZE
+      type: WITCH
       count: 30
       spread: 0.5
       speed: 0.1
@@ -125,38 +125,38 @@ drugs:
       - WEAKNESS,1,100
       - SLOWNESS,1,100
     messages-low:
-      - "§aA wave of warmth washes over me."
-      - "§aEverything hurts less."
-      - "§aI feel so heavy... in a good way."
-      - "§aNothing matters right now."
-      - "§aI'm floating."
+      - "§aThe shadows moved over for me."
+      - "§aEverything is quiet and soft."
+      - "§aI feel hard to knock down."
+      - "§aMy shadow winked at me."
+      - "§aI sink slower than I should."
     messages-high:
-      - "§cI feel sick without it."
-      - "§cMy bones are aching."
-      - "§cI just need one more hit."
-      - "§cI can't stop shaking."
-      - "§cI'll do anything to make this stop."
-    messages-cleanse:
-      - "§aThe sickness is easing."
-      - "§aI forgot what normal felt like."
-      - "§aIt still hurts but less now."
-      - "§aI think I'm going to make it."
-      - "§aI feel human again."
+      - "§cMy shadow is walking without me."
+      - "§cThe licorice picked the wrong shortcut."
+      - "§cThe dark is a little too sticky."
+      - "§cMy tongue is black and my knees are weak."
+      - "§cI was somewhere else a second ago."
+    messages-recovery:
+      - "§aMy shadow is following me again."
+      - "§aMy tongue is turning pink again."
+      - "§aThe dark is just the dark."
+      - "§aI am staying where I stand."
+      - "§aNo more shortcuts for me."
 
-  cocaine:
+  frost-mint:
     use-cooldown-seconds: 5
     message-threshold: 50
-    display-name: "§cCocaine"
+    display-name: "§cFrost Mint"
     item: WHITE_DYE
-    category: illegal
+    category: sour
     lore:
-      - "§7An intense short-lived stimulant."
-      - "§cHighly addictive."
-      - "§7Straight from Pablo's finest stock."
-      - "§7Category: §cIllegal"
-    addiction-per-use: 4.5
+      - "§7A mint that never melts."
+      - "§cSugar: high"
+      - "§7Colder than the highest peak."
+      - "§7Type: §cSour"
+    sugar-per-use: 4.5
     particles:
-      type: SNEEZE
+      type: SNOWFLAKE
       count: 40
       spread: 0.3
       speed: 0.15
@@ -169,34 +169,34 @@ drugs:
       - WEAKNESS,0,100
       - NAUSEA,0,100
     messages-low:
-      - "§aI feel on top of the world."
-      - "§aI could close a deal right now."
-      - "§aEverything is moving so fast."
-      - "§aI am absolutely unstoppable."
-      - "§aWall Street wishes it had this energy."
+      - "§aMy breath is made of snow."
+      - "§aI could mine a whole mountain."
+      - "§aEverything is crisp and fast."
+      - "§aA blizzard has my back."
+      - "§aThat is one cold mint."
     messages-high:
-      - "§cWhy is everyone looking at me..."
-      - "§cI need more. Now."
-      - "§cMy heart won't slow down."
-      - "§cI can't come down from this."
-      - "§cI'm so paranoid I can't think straight."
-    messages-cleanse:
-      - "§aThe paranoia is fading."
-      - "§aI can breathe again."
-      - "§aI feel more grounded."
-      - "§aThe crash is passing."
-      - "§aI remember who I was before all this."
+      - "§cMy teeth are chattering."
+      - "§cBrain freeze. Again."
+      - "§cI cannot feel my nose."
+      - "§cMy pickaxe is stuck to my glove."
+      - "§cThe cold is catching up with me."
+    messages-recovery:
+      - "§aI am thawing out."
+      - "§aMy nose is warm again."
+      - "§aThe brain freeze is over."
+      - "§aMy breath is just breath."
+      - "§aI can feel my fingers."
 
-  ecstasy:
-    display-name: "§dEcstasy"
+  harmony-heart:
+    display-name: "§dHarmony Heart"
     item: PINK_DYE
-    category: illegal
+    category: sour
     lore:
-      - "§7A powerful empathogen and euphoric."
-      - "§dMildly addictive."
-      - "§7Oh dear Molly..."
-      - "§7Category: §cIllegal"
-    addiction-per-use: 1.5
+      - "§7A pink heart with a message on it."
+      - "§dSugar: low"
+      - "§7Nobody fights over the last one."
+      - "§7Type: §cSour"
+    sugar-per-use: 1.5
     use-cooldown-seconds: 10
     message-threshold: 50
     particles:
@@ -222,42 +222,43 @@ drugs:
         - REGENERATION,0,60
         - WEAKNESS,0,60
     messages-low:
-      - "§aI love everyone in this room."
-      - "§aThe music feels like it's inside me."
-      - "§aEverything is so beautiful."
-      - "§aI just want to hug everyone."
-      - "§aI feel so connected to everything."
+      - "§aEven the creepers look friendly."
+      - "§aI should share this with everyone."
+      - "§aMy heart says \"be nice\"."
+      - "§aI can hear a music box."
+      - "§aGood company makes it sweeter."
     messages-high:
-      - "§cI feel so empty."
-      - "§cWhy does everything feel grey..."
-      - "§cI can't feel anything anymore."
-      - "§cTuesday blues hitting hard."
-      - "§cI just want to feel that again."
-    messages-cleanse:
-      - "§aThe emptiness is fading."
-      - "§aI'm starting to feel like myself."
-      - "§aColors look normal again."
-      - "§aI don't need it to feel connected."
-      - "§aI remember what real happiness feels like."
+      - "§cThe music box ran down."
+      - "§cMy heart says \"try again later\"."
+      - "§cI gave away my last one."
+      - "§cSmiling this much makes me tired."
+      - "§cI could use a sandwich."
+    messages-recovery:
+      - "§aI still like everyone. Mostly."
+      - "§aThe music box is quiet now."
+      - "§aMy cheeks have stopped hurting."
+      - "§aI can be nice without candy."
+      - "§aBack to a normal smile."
 
-  # --- MID DRUGS --- #
-  weed:
+  # --- FIZZY CANDY --- #
+
+  kelp-chew:
     use-cooldown-seconds: 11
     peace:
       enabled: true
       duration: 200
     message-threshold: 50
-    display-name: "§dWeed"
+    display-name: "§dKelp Chew"
     item: DRIED_KELP
-    category: grayzone
+    category: fizzy
     lore:
-      - "§7A mild cannabis relaxant."
-      - "§dMildly addictive."
-      - "§7WAAASAAAAAAAP!"
-      - "§7Category: §eGray-zone"
-    addiction-per-use: 2.0
+      - "§7A salty chew from a slow river."
+      - "§dSugar: low"
+      - "§7The river is in no hurry."
+      - "§7Type: §eFizzy"
+    sugar-per-use: 2.0
     particles:
-      type: CAMPFIRE_SIGNAL_SMOKE
+      type: BUBBLE_POP
       count: 20
       spread: 0.5
       speed: 0.0
@@ -270,37 +271,37 @@ drugs:
       - HUNGER,0,100
       - MINING_FATIGUE,0,100
     messages-low:
-      - "§aEverything looks more vivid..."
-      - "§aI feel so relaxed."
-      - "§aI'm so hungry all of a sudden."
-      - "§aTime feels... slower."
-      - "§aThis music sounds incredible."
+      - "§aThe river can wait, and so can I."
+      - "§aI feel calm as a pond."
+      - "§aSalty, sweet and very chewy."
+      - "§aI might catch a big fish today."
+      - "§aNo rush. None at all."
     messages-high:
-      - "§cI can't think straight."
-      - "§cI haven't moved in hours."
-      - "§cEverything feels paranoid."
-      - "§cI'm so hungry but I can't move."
-      - "§cWhy is everyone looking at me..."
-    messages-cleanse:
-      - "§aMy head feels clearer."
-      - "§aI don't need it as much anymore."
-      - "§aI feel more motivated."
-      - "§aThe laziness is fading."
-      - "§aI feel like myself again."
+      - "§cI have been chewing for an hour."
+      - "§cMy jaw is getting tired."
+      - "§cI am as slow as the river."
+      - "§cI smell like low tide."
+      - "§cIt is stuck in my teeth."
+    messages-recovery:
+      - "§aThe chewing is done."
+      - "§aI am picking up the pace."
+      - "§aThe tide is going out."
+      - "§aI finally got it out of my teeth."
+      - "§aI am ready to move again."
 
-  shrooms:
-    display-name: "§2Magic Mushrooms"
+  fairy-cap:
+    display-name: "§2Fairy Cap Gummy"
     item: RED_MUSHROOM
-    category: grayzone
+    category: fizzy
     lore:
-      - "§7A natural psychedelic fungus."
-      - "§2Barely addictive."
-      - "§7Hold on, I am on a call with god."
-      - "§7Category: §eGray-zone"
-    addiction-per-use: 0.5
+      - "§7A gummy shaped like a red mushroom."
+      - "§2Sugar: very low"
+      - "§7The fairies want it back."
+      - "§7Type: §eFizzy"
+    sugar-per-use: 0.5
     use-cooldown-seconds: 20
     message-threshold: 90
-    trip:
+    dream:
       enabled: true
       duration: 400
     particles:
@@ -316,37 +317,37 @@ drugs:
       - NAUSEA,0,100
       - WEAKNESS,0,100
     messages-low:
-      - "§aI can feel the earth breathing."
-      - "§aColors have sounds now."
-      - "§aI understand everything."
-      - "§aTime is moving so strangely."
-      - "§aI am made of the same stuff as stars."
+      - "§aI heard tiny wings."
+      - "§aThe flowers just waved at me."
+      - "§aNight looks as bright as day."
+      - "§aA fairy landed on my hat."
+      - "§aI float when I jump."
     messages-high:
-      - "§cWhere does my body end and the world begin..."
-      - "§cI can't tell what's real."
-      - "§cSomething is watching me."
-      - "§cI need this to stop."
-      - "§cI forgot how to be a person."
-    messages-cleanse:
-      - "§aReality is returning."
-      - "§aI remember my name."
-      - "§aThe colors are normal again."
-      - "§aI feel strangely peaceful."
-      - "§aThat was something else entirely."
+      - "§cThe fairies are asking for it back."
+      - "§cThey hid my boots."
+      - "§cThe flowers are gossiping about me."
+      - "§cToo many tiny wings."
+      - "§cSomeone tied my laces together."
+    messages-recovery:
+      - "§aThe fairies went home."
+      - "§aThe flowers are just flowers."
+      - "§aI got my boots back."
+      - "§aI said sorry to the fairies."
+      - "§aNo more wings in my ears."
 
-  lsd:
-    display-name: "§2LSD"
+  rainbow-wafer:
+    display-name: "§2Rainbow Wafer"
     item: PAPER
-    category: grayzone
+    category: fizzy
     lore:
-      - "§7A potent synthetic psychedelic."
-      - "§2Barely addictive."
-      - "§7They said it was for productivity."
-      - "§7Category: §eGray-zone"
-    addiction-per-use: 0.5
+      - "§7A thin wafer in seven colors."
+      - "§2Sugar: very low"
+      - "§7Tastes like every color at once."
+      - "§7Type: §eFizzy"
+    sugar-per-use: 0.5
     use-cooldown-seconds: 20
     message-threshold: 85
-    trip:
+    dream:
       enabled: true
       duration: 600
     inv-shuffle:
@@ -366,34 +367,34 @@ drugs:
       - NAUSEA,0,100
       - WEAKNESS,0,100
     messages-low:
-      - "§bEverything is breathing."
-      - "§bI can see sounds."
-      - "§bTime has stopped making sense."
-      - "§bThe walls are melting."
-      - "§bI am the universe observing itself."
+      - "§bBlue tastes like blueberry."
+      - "§bI found the end of the rainbow."
+      - "§bThe sky has stripes."
+      - "§bI am jumping from color to color."
+      - "§bOrange is louder than I expected."
     messages-high:
-      - "§cWho am I..."
-      - "§cI can't tell what's real anymore."
-      - "§cThe concept of self is an illusion."
-      - "§cI'm dissolving."
-      - "§cI just want to come down."
-    messages-cleanse:
-      - "§aReality is stitching itself back together."
-      - "§aI remember my name."
-      - "§aThe breathing has stopped."
-      - "§aI think I understand something now."
-      - "§aI'm back. I think."
+      - "§cMy pockets are sorted by color now."
+      - "§cWhich color was up?"
+      - "§cThe rainbow is spinning."
+      - "§cI am out of colors."
+      - "§cGreen is making me dizzy."
+    messages-recovery:
+      - "§aThe stripes are fading."
+      - "§aThe sky picked one color."
+      - "§aMy pockets make sense again."
+      - "§aThe rainbow has packed up."
+      - "§aEverything is the right color."
 
-  salvia:
-    display-name: "§2Salvia"
+  blink-mint:
+    display-name: "§2Blink Mint"
     item: FERN
-    category: grayzone
+    category: fizzy
     lore:
-      - "§7A powerful short-acting dissociative."
-      - "§2Barely addictive."
+      - "§7A leaf of mint that will not sit still."
+      - "§2Sugar: very low"
       - "§7What just happened."
-      - "§7Category: §eGray-zone"
-    addiction-per-use: 0.5
+      - "§7Type: §eFizzy"
+    sugar-per-use: 0.5
     use-cooldown-seconds: 30
     message-threshold: 80
     teleport-effect:
@@ -416,34 +417,34 @@ drugs:
       - WEAKNESS,0,100
       - NAUSEA,0,100
     messages-low:
-      - "§6The room just folded in half."
-      - "§6I became a park bench for a second."
-      - "§6Everything is made of triangles."
-      - "§6I was somewhere else entirely."
-      - "§6That was 7 seconds?!"
+      - "§6I blinked and the room moved."
+      - "§6That was not where I was standing."
+      - "§6I left my left boot over there."
+      - "§6Fresh breath, new place."
+      - "§6That was seven seconds?"
     messages-high:
-      - "§cI don't know where I am."
-      - "§cI can't find my hands."
-      - "§cSomething is very wrong."
-      - "§cReality keeps glitching."
-      - "§cI need it to stop."
-    messages-cleanse:
-      - "§aOkay. I'm back."
-      - "§aWhat was that."
+      - "§cPlease stop moving the floor."
+      - "§cI blinked twice. Big mistake."
+      - "§cMy stomach is one jump behind."
+      - "§cI lost count of the blinks."
+      - "§cEverything is spinning."
+    messages-recovery:
+      - "§aOkay. I am back."
+      - "§aThe floor is staying put."
+      - "§aI can blink safely again."
+      - "§aMy stomach caught up."
       - "§aI need to sit down."
-      - "§aI'm never doing that again."
-      - "§a...maybe once more."
 
-  antidepressants:
-    display-name: "§9Antidepressants"
+  blueberry-bonbon:
+    display-name: "§9Blueberry Bonbon"
     item: BLUE_DYE
-    category: grayzone
+    category: fizzy
     lore:
-      - "§7A slow-acting mood stabiliser."
-      - "§9Psychologically addictive."
-      - "§7Day 3: nothing. Day 14: oh."
-      - "§7Category: §eGray-zone"
-    addiction-per-use: 2.0
+      - "§7A soft bonbon with a blueberry center."
+      - "§9Sugar: low"
+      - "§7Tastes like a clear morning."
+      - "§7Type: §eFizzy"
+    sugar-per-use: 2.0
     use-cooldown-seconds: 5
     message-threshold: 60
     particles:
@@ -459,34 +460,34 @@ drugs:
       - WEAKNESS,0,100
       - MINING_FATIGUE,0,100
     messages-low:
-      - "§aI feel... stable."
-      - "§aNothing is wrong right now."
-      - "§aThe weight feels lighter today."
-      - "§aI think the fog is clearing."
-      - "§aI didn't notice until now but I feel okay."
+      - "§aTastes like a clear morning."
+      - "§aI feel sturdy today."
+      - "§aThe blueberries are doing their job."
+      - "§aOne bite and the sun came out."
+      - "§aThat was a good breakfast."
     messages-high:
-      - "§cI feel nothing at all."
-      - "§cNot sad. Not happy. Just... flat."
-      - "§cI can't remember what I used to feel."
-      - "§cI need them to feel normal."
-      - "§cIs this who I am now?"
-    messages-cleanse:
-      - "§aEmotions are returning slowly."
-      - "§aI cried today. It felt good."
-      - "§aI'm starting to feel like myself again."
-      - "§aThe numbness is fading."
-      - "§aI think I'm going to be okay."
+      - "§cMy tongue is completely blue."
+      - "§cI ate the whole box."
+      - "§cI should have had real breakfast."
+      - "§cI am too full to swing a sword."
+      - "§cThere is blueberry on my armor."
+    messages-recovery:
+      - "§aMy tongue is almost pink again."
+      - "§aI am hungry for real food."
+      - "§aThe box is closed."
+      - "§aI washed the blueberry off."
+      - "§aA clear morning, no bonbon needed."
 
-  amnesia-powder:
-    display-name: "§fAmnesia Powder"
+  forgetful-fizz:
+    display-name: "§fForgetful Fizz"
     item: GLOWSTONE_DUST
-    category: grayzone
+    category: fizzy
     lore:
-      - "§7A strange, shimmering powder."
-      - "§7Barely addictive."
+      - "§7A shimmering fizzy powder."
+      - "§7Sugar: very low"
       - "§7Wait, what was I doing again?"
-      - "§7Category: §eGray-zone"
-    addiction-per-use: 0.5
+      - "§7Type: §eFizzy"
+    sugar-per-use: 0.5
     use-cooldown-seconds: 300
     message-threshold: 60
     amnesia-effect:
@@ -503,40 +504,40 @@ drugs:
       - NAUSEA,0,80
       - BLINDNESS,0,20
     messages-low:
-      - "§bMy mind feels... lighter."
-      - "§bWhat was I worried about again?"
-      - "§bEverything feels new and unfamiliar."
-      - "§bI don't remember walking in here."
-      - "§bIt's like waking up for the first time."
+      - "§bThe bubbles took my thoughts with them."
+      - "§bWhat was I looking for again?"
+      - "§bEverything looks brand new."
+      - "§bI do not remember walking in here."
+      - "§bHave we met?"
     messages-high:
-      - "§cI can't remember my own name."
-      - "§cWhere am I supposed to be right now?"
-      - "§cSomething feels missing."
-      - "§cI keep forgetting what I was just doing."
-      - "§cDid I already take this?"
-    messages-cleanse:
-      - "§aIt's all coming back to me now."
-      - "§aMy memory feels sharp again."
-      - "§aI remember everything clearly."
-      - "§aThe fog has completely lifted."
-      - "§aI think I'm okay now."
+      - "§cI put my keys somewhere safe. Too safe."
+      - "§cWhere was I going?"
+      - "§cI came here for a reason."
+      - "§cI keep losing count of my own feet."
+      - "§cDid I already eat this one?"
+    messages-recovery:
+      - "§aIt is all coming back to me."
+      - "§aI remember where I left my keys."
+      - "§aThe fizz has gone flat."
+      - "§aI know what I came here for."
+      - "§aI remember everything. Even the boring parts."
 
-  # --- LEGAL --- #
+  # --- SWEET CANDY --- #
 
-  cigarette:
-    display-name: "§7Cigarette"
+  cinnamon-ember:
+    display-name: "§7Cinnamon Ember"
     item: TORCH
-    category: legal
+    category: sweet
     lore:
-      - "§7A mild stimulant wrapped in paper."
-      - "§cHighly addictive."
-      - "§7Doctors warned us. We lit up anyway."
-      - "§7Category: §aLegal"
-    addiction-per-use: 4.0
+      - "§7A hot cinnamon candy that glows."
+      - "§cSugar: high"
+      - "§7Warm hands, quick feet."
+      - "§7Type: §aSweet"
+    sugar-per-use: 4.0
     use-cooldown-seconds: 5
     message-threshold: 50
     particles:
-      type: CAMPFIRE_COSY_SMOKE
+      type: SMALL_FLAME
       count: 5
       spread: 0.2
       speed: 0.0
@@ -547,34 +548,34 @@ drugs:
       - HUNGER,0,100
       - MINING_FATIGUE,0,100
     messages-low:
-      - "§aAh. There it is."
-      - "§aJust what I needed."
-      - "§aInstant clarity."
-      - "§aOne drag and the world slows down."
-      - "§aI know it's bad. I don't care."
+      - "§aMy hands are nice and warm."
+      - "§aHot, hot, hot!"
+      - "§aI could light a campfire."
+      - "§aA dragon would like this."
+      - "§aThat woke me up."
     messages-high:
-      - "§cI can't focus without one."
-      - "§cMy hands are shaking."
-      - "§cJust one more."
-      - "§cI keep telling myself I'll quit."
-      - "§cI smell like smoke and regret."
-    messages-cleanse:
-      - "§aThe cravings are easing."
-      - "§aI can breathe a little better."
-      - "§aThree days clean."
-      - "§aFood tastes different now."
-      - "§aI don't need it anymore."
+      - "§cMy mouth is on fire."
+      - "§cI need a bucket of milk."
+      - "§cToo much cinnamon."
+      - "§cI just burped a spark."
+      - "§cMy tongue needs a rest."
+    messages-recovery:
+      - "§aThe milk helped."
+      - "§aMy mouth is cooling down."
+      - "§aNo more sparks."
+      - "§aI can taste other food again."
+      - "§aThe ember has gone out."
 
-  painkillers:
-    display-name: "§2Painkillers"
+  copper-caramel:
+    display-name: "§2Copper Caramel"
     item: COPPER_NUGGET
-    category: legal
+    category: sweet
     lore:
-      - "§7Over the counter relief."
-      - "§2Barely addictive."
-      - "§7Take two and call me in the morning."
-      - "§7Category: §aLegal"
-    addiction-per-use: 1.0
+      - "§7A chewy caramel in a copper wrapper."
+      - "§2Sugar: very low"
+      - "§7Chew it slowly. Walk it off."
+      - "§7Type: §aSweet"
+    sugar-per-use: 1.0
     use-cooldown-seconds: 5
     message-threshold: 70
     particles:
@@ -589,34 +590,34 @@ drugs:
       - SLOWNESS,0,60
       - HUNGER,0,60
     messages-low:
-      - "§aThe ache is fading."
-      - "§aFinally some relief."
-      - "§aI can think clearly again."
-      - "§aOh that's better."
-      - "§aSmall mercies."
+      - "§aThat bump is gone already."
+      - "§aI feel tough as copper."
+      - "§aChewy, shiny, lovely."
+      - "§aI can walk this off."
+      - "§aI kept the wrapper. It is pretty."
     messages-high:
-      - "§cI need them just to function."
-      - "§cEverything hurts without them."
-      - "§cI've been taking more than I should."
-      - "§cI told myself it was just for the pain."
-      - "§cThe bottle is almost empty again."
-    messages-cleanse:
-      - "§aThe dependence is loosening."
-      - "§aI managed a whole day without."
-      - "§aThe pain is manageable now."
-      - "§aI don't need them as much."
-      - "§aI'm proud of myself."
+      - "§cMy jaw is stuck."
+      - "§cMy teeth are turning green."
+      - "§cI am as slow as an old golem."
+      - "§cThe caramel is winning."
+      - "§cI ate the wrapper by mistake."
+    messages-recovery:
+      - "§aMy jaw is moving again."
+      - "§aI got the caramel off my teeth."
+      - "§aThe golem in me woke up."
+      - "§aI threw out the last wrapper."
+      - "§aI feel light on my feet."
 
-  melatonin:
-    display-name: "§dMelatonin"
+  lavender-lullaby:
+    display-name: "§dLavender Lullaby"
     item: PURPLE_DYE
-    category: legal
+    category: sweet
     lore:
-      - "§7A natural sleep hormone supplement."
-      - "§dVery mildly habit forming."
-      - "§73mg and suddenly it's 11 hours later."
-      - "§7Category: §aLegal"
-    addiction-per-use: 1.5
+      - "§7A soft candy that hums a tune."
+      - "§dSugar: low"
+      - "§7Five more minutes."
+      - "§7Type: §aSweet"
+    sugar-per-use: 1.5
     use-cooldown-seconds: 5
     message-threshold: 80
     particles:
@@ -632,38 +633,38 @@ drugs:
       - SLOWNESS,1,100
       - MINING_FATIGUE,1,100
     messages-low:
-      - "§aI feel drowsy in the best way."
+      - "§aIt is humming my favorite tune."
       - "§aEverything is getting softer."
-      - "§aI could sleep for a week."
-      - "§aFinally, some rest."
-      - "§aThe world is slowing down."
+      - "§aMy bed is calling."
+      - "§aI could nap in a minecart."
+      - "§aA yawn is coming."
     messages-high:
-      - "§cI can't sleep without it anymore."
-      - "§cI took three last night. Oops."
-      - "§cI feel groggy all day."
-      - "§cIs this what normal sleep feels like?"
-      - "§cI've forgotten how to fall asleep naturally."
-    messages-cleanse:
-      - "§aI slept without it last night."
-      - "§aThe grogginess is lifting."
-      - "§aI'm finding my natural rhythm again."
-      - "§aWoke up on my own today."
-      - "§aI think I'm sleeping better naturally."
+      - "§cI fell asleep standing up."
+      - "§cFive more minutes became an hour."
+      - "§cMy pillow misses me."
+      - "§cThe tune is stuck in my head."
+      - "§cI am yawning at zombies."
+    messages-recovery:
+      - "§aI am wide awake."
+      - "§aThe humming has stopped."
+      - "§aGood morning, world."
+      - "§aI got out of bed by myself."
+      - "§aThat was a good nap."
 
-  herbal-cigarette:
-    display-name: "§6Herbal Cigarette"
+  sugar-free-lollipop:
+    display-name: "§6Sugar-Free Lollipop"
     item: COPPER_TORCH
-    category: legal
+    category: sweet
     lore:
-      - "§7Contains absolutely nothing harmful."
-      - "§6Not addictive at all."
-      - "§7100% tobacco free. 100% pointless."
-      - "§7Category: §aLegal"
-    addiction-per-use: 0.0
+      - "§7Contains absolutely nothing."
+      - "§6Sugar: none"
+      - "§7100% sugar free. 100% pointless."
+      - "§7Type: §aSweet"
+    sugar-per-use: 0.0
     use-cooldown-seconds: 5
     message-threshold: 50
     particles:
-      type: CAMPFIRE_SIGNAL_SMOKE
+      type: CLOUD
       count: 10
       spread: 0.2
       speed: 0.0
@@ -671,33 +672,33 @@ drugs:
     negative-effects: []
     messages-low:
       - "§7...nothing happens."
-      - "§7You feel exactly the same."
-      - "§7Tastes like grass."
-      - "§7Looks cool though."
-      - "§7Worth it for the aesthetic."
+      - "§7I feel exactly the same."
+      - "§7It tastes like a stick."
+      - "§7It looks nice, though."
+      - "§7Worth it for the look."
     messages-high:
       - "§7Still nothing."
-      - "§7You've been smoking grass."
-      - "§7Truly the peak of human achievement."
-      - "§7Not even a placebo effect."
-      - "§7You are beyond help."
-    messages-cleanse:
-      - "§aYou were never addicted."
-      - "§aYou feel fine. You always did."
-      - "§aNothing has changed."
-      - "§aYou put down the grass."
+      - "§7I have been licking a stick."
+      - "§7A great day for doing nothing."
+      - "§7The stick was the best part."
+      - "§7I will try again anyway."
+    messages-recovery:
+      - "§aNothing changed."
+      - "§aI feel fine. I always did."
+      - "§aI put down the stick."
+      - "§aNo sugar, no crash."
       - "§aA proud moment for everyone."
 
-  vitamins:
-    display-name: "§aVitamins"
+  sea-rock-candy:
+    display-name: "§aSea Rock Candy"
     item: PRISMARINE_CRYSTALS
-    category: legal
+    category: sweet
     lore:
-      - "§7A daily multivitamin supplement."
-      - "§aNot addictive."
-      - "§7Doctors hate this one weird trick."
-      - "§7Category: §aLegal"
-    addiction-per-use: 0.0
+      - "§7Sparkling crystals from the ocean floor."
+      - "§aSugar: none"
+      - "§7The merfolk swear by it."
+      - "§7Type: §aSweet"
+    sugar-per-use: 0.0
     use-cooldown-seconds: 5
     message-threshold: 50
     particles:
@@ -710,36 +711,36 @@ drugs:
       - ABSORPTION,0,200
     negative-effects: []
     messages-low:
-      - "§aI feel marginally better."
-      - "§aHealthy choices. Go me."
-      - "§aI can feel the vitamins working."
-      - "§aThis is what self care looks like."
-      - "§aDoctor approved. Probably."
+      - "§aTastes like a clean wave."
+      - "§aI feel a little shinier."
+      - "§aThe merfolk were right."
+      - "§aCrunchy and salty."
+      - "§aA guardian would be jealous."
     messages-high:
-      - "§7You can't really get addicted to vitamins."
-      - "§7You take them anyway."
-      - "§7Optimistic health decisions."
-      - "§7Your urine is very expensive."
-      - "§7At least you're trying."
-    messages-cleanse:
-      - "§aYou were never addicted."
-      - "§aYour body is fine."
-      - "§aKeep taking them though."
-      - "§aVitamin D especially."
-      - "§aYou're doing great."
+      - "§7You cannot get a sweet tooth from salt."
+      - "§7I eat it for the crunch."
+      - "§7My pockets are full of sand."
+      - "§7I am mostly seawater now."
+      - "§7The merfolk want a refund."
+    messages-recovery:
+      - "§aNo sugar, no crash."
+      - "§aI feel fine."
+      - "§aI can keep eating it."
+      - "§aThe sand is finally out of my boots."
+      - "§aThe sea says hello."
 
   # --- HALLOWEEN CANDY --- #
 
   sugar-rush:
     display-name: "§6Sugar Rush Candy"
     item: SWEET_BERRIES
-    category: legal
+    category: sweet
     lore:
       - "§7A neon wrapper and a lot of sugar."
-      - "§6Mildly habit forming."
+      - "§6Sugar: low"
       - "§7Trick or treat, but mostly treat."
-      - "§7Category: §aLegal"
-    addiction-per-use: 1.0
+      - "§7Type: §aSweet"
+    sugar-per-use: 1.0
     use-cooldown-seconds: 10
     message-threshold: 60
     particles:
@@ -763,7 +764,7 @@ drugs:
       - "§cWhy did I eat the whole bowl?"
       - "§cThe crash is coming, I can feel it."
       - "§cI need more candy. Right now."
-    messages-cleanse:
+    messages-recovery:
       - "§aThe sugar craving is fading."
       - "§aI don't need the whole bowl anymore."
       - "§aMy teeth thank me."
@@ -772,16 +773,16 @@ drugs:
   ghost-gummy:
     display-name: "§bGhost Gummy"
     item: SLIME_BALL
-    category: legal
+    category: sweet
     lore:
       - "§7A gummy that glows faintly in the dark."
-      - "§2Barely habit forming."
+      - "§2Sugar: very low"
       - "§7It looked at me first."
-      - "§7Category: §aLegal"
-    addiction-per-use: 0.5
+      - "§7Type: §aSweet"
+    sugar-per-use: 0.5
     use-cooldown-seconds: 20
     message-threshold: 85
-    trip:
+    dream:
       enabled: true
       duration: 120
     particles:
@@ -803,9 +804,9 @@ drugs:
     messages-high:
       - "§cThe gummy is still looking at me."
       - "§cI hear whispers when I chew."
-      - "§cI can't tell what's real."
+      - "§cDid that shadow just move?"
       - "§cI need to see the glow again."
-    messages-cleanse:
+    messages-recovery:
       - "§aThe whispering has stopped."
       - "§aThe shadows are just shadows again."
       - "§aI feel solid again."
@@ -814,16 +815,16 @@ drugs:
   trick-or-treat:
     display-name: "§5Trick or Treat Toffee"
     item: COOKIE
-    category: legal
+    category: sweet
     lore:
       - "§7Sweet, unless it isn't."
-      - "§dMildly habit forming."
+      - "§dSugar: low"
       - "§7Sometimes the treat is the trick."
-      - "§7Category: §aLegal"
-    addiction-per-use: 2.0
+      - "§7Type: §aSweet"
+    sugar-per-use: 2.0
     use-cooldown-seconds: 15
     message-threshold: 70
-    # The trick: a small chance (about 5 percent at first, rising with addiction) to be moved a few
+    # The trick: a small chance (about 5 percent at first, rising with the sweet tooth score) to be moved a few
     # blocks and spun around.
     teleport-effect:
       enabled: true
@@ -855,28 +856,28 @@ drugs:
       - "§cThe room is not where I left it."
       - "§cI need one more, just one."
       - "§cEvery piece is a gamble now."
-    messages-cleanse:
+    messages-recovery:
       - "§aThe room is staying put again."
       - "§aNo more tricks for me."
       - "§aI know which piece is which now."
       - "§aBack to plain old candy."
 
-  amnesia-lollipop:
-    display-name: "§bAmnesia Lollipop"
+  forgetful-lollipop:
+    display-name: "§bForgetful Lollipop"
     item: HONEYCOMB
-    category: legal
+    category: sweet
     lore:
       - "§7A swirly lollipop with a faint shimmer."
-      - "§bBarely habit forming."
+      - "§bSugar: very low"
       - "§7Wait, did I already visit all of those?"
-      - "§7Category: §aLegal"
-    addiction-per-use: 0.5
+      - "§7Type: §aSweet"
+    sugar-per-use: 0.5
     use-cooldown-seconds: 300
     message-threshold: 60
     amnesia-effect:
       enabled: true
     # Scrambles the hotbar and inventory once, 8 seconds after eating it. The shuffle session lasts 10
-    # seconds (the default, since there is no trip block), so an 8 second interval scrambles once.
+    # seconds (the default, since there is no dream block), so an 8 second interval scrambles once.
     inv-shuffle:
       enabled: true
       interval-seconds: 8
@@ -898,19 +899,19 @@ drugs:
       - "§bEverything feels new and unfamiliar."
       - "§bI forgot what I forgot."
     messages-high:
-      - "§cI keep forgetting I already took this."
+      - "§cI keep forgetting I already ate this."
       - "§cWhere did I leave my head?"
       - "§cSomething feels missing."
-      - "§cDid I already take this?"
-    messages-cleanse:
+      - "§cDid I already eat this?"
+    messages-recovery:
       - "§aIt's all coming back to me now."
       - "§aMy memory feels sharp again."
       - "§aThe swirls have stopped."
       - "§aI think I'm okay now."
 
-addiction:
+sweet-tooth:
   decay-rate: 0.5
   decay-interval-seconds: 30
-  withdrawal-interval-seconds: 5
+  crash-interval-seconds: 5
   positive-duration-scaling: 0.9
   negative-amplifier-scaling: 2.0

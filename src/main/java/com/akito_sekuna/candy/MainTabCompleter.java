@@ -1,4 +1,4 @@
-package com.akito_sekuna.drugs;
+package com.akito_sekuna.candy;
 
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
@@ -24,25 +24,25 @@ public class MainTabCompleter implements TabCompleter {
         List<String> completions = new ArrayList<>();
 
         if (args.length == 1) {
-            completions.addAll(List.of("reload", "drugs", "addiction", "reset", "set"));
+            completions.addAll(List.of("reload", "menu", "sweettooth", "reset", "set"));
         } else if (args.length == 2) {
-            if (args[0].equalsIgnoreCase("addiction")) {
+            if (args[0].equalsIgnoreCase("sweettooth")) {
                 completions.addAll(List.of("reset", "set"));
                 completions.addAll(getOnlinePlayers());
             } else if (args[0].equalsIgnoreCase("reset") || args[0].equalsIgnoreCase("set")) {
                 completions.addAll(getOnlinePlayers());
             }
         } else if (args.length == 3) {
-            if (args[0].equalsIgnoreCase("addiction")) {
+            if (args[0].equalsIgnoreCase("sweettooth")) {
                 if (args[1].equalsIgnoreCase("reset") || args[1].equalsIgnoreCase("set")) {
                     completions.addAll(getOnlinePlayers());
                 }
             } else if (args[0].equalsIgnoreCase("set")) {
-                completions.addAll(getDrugNames());
+                completions.addAll(getCandyNames());
             }
         } else if (args.length == 4) {
-            if (args[0].equalsIgnoreCase("addiction") && args[1].equalsIgnoreCase("set")) {
-                completions.addAll(getDrugNames());
+            if (args[0].equalsIgnoreCase("sweettooth") && args[1].equalsIgnoreCase("set")) {
+                completions.addAll(getCandyNames());
             }
         }
 
@@ -53,8 +53,8 @@ public class MainTabCompleter implements TabCompleter {
         return Bukkit.getOnlinePlayers().stream().map(Player::getName).collect(Collectors.toList());
     }
 
-    private List<String> getDrugNames() {
-        return new ArrayList<>(plugin.getSettingsManager().getDrugNames());
+    private List<String> getCandyNames() {
+        return new ArrayList<>(plugin.getSettingsManager().getCandyNames());
     }
 
     private List<String> filter(List<String> list, String current) {

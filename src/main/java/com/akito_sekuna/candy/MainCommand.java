@@ -1,7 +1,7 @@
-package com.akito_sekuna.drugs;
+package com.akito_sekuna.candy;
 
-import com.akito_sekuna.drugs.addiction.AddictionCommand;
-import com.akito_sekuna.drugs.utils.DrugMenu;
+import com.akito_sekuna.candy.sweettooth.SweetToothCommand;
+import com.akito_sekuna.candy.utils.CandyMenu;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
@@ -24,17 +24,17 @@ public class MainCommand implements CommandExecutor {
         if (args.length == 0) { sendHelp(sender); return true; }
 
         if (args[0].equalsIgnoreCase("reload")) {
-            if (!sender.hasPermission("akitosdrugs.admin.reload")) {
+            if (!sender.hasPermission("akitoscandy.admin.reload")) {
                 sender.sendMessage(Component.text("You don't have permission to do this!", NamedTextColor.RED));
                 return true;
             }
             plugin.onCoreReload(plugin.getCoreAPI(), com.akito_sekuna.core.ReloadReason.ADMIN_COMMAND);
-            sender.sendMessage(Component.text("AkitosDrugs reloaded!", NamedTextColor.GREEN));
+            sender.sendMessage(Component.text("AkitosCandy reloaded!", NamedTextColor.GREEN));
             return true;
         }
 
         if (args[0].equalsIgnoreCase("give")) {
-            if (!sender.hasPermission("akitosdrugs.admin.give")) {
+            if (!sender.hasPermission("akitoscandy.admin.give")) {
                 sender.sendMessage(Component.text("You don't have permission to do this!", NamedTextColor.RED));
                 return true;
             }
@@ -43,9 +43,9 @@ public class MainCommand implements CommandExecutor {
             Player target = Bukkit.getPlayer(args[1]);
             if (target == null) { sender.sendMessage(Component.text("Player not found!", NamedTextColor.RED)); return true; }
 
-            org.bukkit.inventory.ItemStack item = com.akito_sekuna.drugs.utils.DrugItemUtil.create(plugin, args[2]);
+            org.bukkit.inventory.ItemStack item = com.akito_sekuna.candy.utils.CandyItemUtil.create(plugin, args[2]);
             if (item == null) {
-                sender.sendMessage(Component.text("Unknown drug: ", NamedTextColor.RED).append(Component.text(args[2], NamedTextColor.WHITE)));
+                sender.sendMessage(Component.text("Unknown candy: ", NamedTextColor.RED).append(Component.text(args[2], NamedTextColor.WHITE)));
                 return true;
             }
 
@@ -75,89 +75,54 @@ public class MainCommand implements CommandExecutor {
             return true;
         }
 
-        if (args[0].equalsIgnoreCase("drugs")) {
+        if (args[0].equalsIgnoreCase("menu")) {
             if (!(sender instanceof Player player)) { sender.sendMessage(Component.text("Players only!")); return true; }
-            if (!player.hasPermission("akitosdrugs.admin.drugs")) { player.sendMessage(Component.text("No permission!", NamedTextColor.RED)); return true; }
-            DrugMenu.open(player, plugin);
+            if (!player.hasPermission("akitoscandy.admin.menu")) { player.sendMessage(Component.text("No permission!", NamedTextColor.RED)); return true; }
+            CandyMenu.open(player, plugin);
             return true;
         }
 
-        if (args[0].equalsIgnoreCase("migrate")) {
-            if (!sender.hasPermission("akitosdrugs.admin.migrate")) {
-                sender.sendMessage(Component.text("You don't have permission to do this!", NamedTextColor.RED));
-                return true;
-            }
-
-            java.util.List<org.bukkit.World> worlds;
-            if (args.length == 2) {
-                org.bukkit.World world = Bukkit.getWorld(args[1]);
-                if (world == null) {
-                    sender.sendMessage(Component.text("Unknown world: ", NamedTextColor.RED).append(Component.text(args[1], NamedTextColor.WHITE)));
-                    return true;
-                }
-                worlds = java.util.List.of(world);
-            } else {
-                worlds = Bukkit.getWorlds();
-            }
-
-            int chunks = 0;
-            int migrated = 0;
-            for (org.bukkit.World world : worlds) {
-                for (org.bukkit.Chunk chunk : world.getLoadedChunks()) {
-                    migrated += com.akito_sekuna.drugs.utils.DrugItemUtil.migrateLoadedChunk(plugin, chunk);
-                    chunks++;
-                }
-            }
-
-            sender.sendMessage(Component.text("Migrated ", NamedTextColor.GREEN)
-                    .append(Component.text(migrated, NamedTextColor.WHITE))
-                    .append(Component.text(" drug item(s) across ", NamedTextColor.GREEN))
-                    .append(Component.text(chunks, NamedTextColor.WHITE))
-                    .append(Component.text(" loaded chunk(s). Only currently loaded chunks are scanned; re-run later as more of the world loads.", NamedTextColor.GREEN)));
-            return true;
-        }
-
-        if (args[0].equalsIgnoreCase("addiction")) {
+        if (args[0].equalsIgnoreCase("sweettooth")) {
             if (!(sender instanceof Player player)) { sender.sendMessage(Component.text("Players only!")); return true; }
-            if (!player.hasPermission("akitosdrugs.admin.addiction")) { player.sendMessage(Component.text("No permission!", NamedTextColor.RED)); return true; }
+            if (!player.hasPermission("akitoscandy.admin.sweettooth")) { player.sendMessage(Component.text("No permission!", NamedTextColor.RED)); return true; }
             if (args.length == 2) {
                 Player target = Bukkit.getPlayer(args[1]);
                 if (target == null) { player.sendMessage(Component.text("Player not found!", NamedTextColor.RED)); return true; }
                 player.sendMessage(Component.text("--- ", NamedTextColor.DARK_GRAY)
-                        .append(Component.text(target.getName() + "'s Addictions", NamedTextColor.RED))
+                        .append(Component.text(target.getName() + "'s Sweet Tooth", NamedTextColor.RED))
                         .append(Component.text(" ---", NamedTextColor.DARK_GRAY)));
-                AddictionCommand.showAddiction(player, target.getUniqueId(), plugin);
+                SweetToothCommand.showSweetTooth(player, target.getUniqueId(), plugin);
                 return true;
             }
             if (args.length == 3 && args[1].equalsIgnoreCase("reset")) {
                 Player target = Bukkit.getPlayer(args[2]);
                 if (target == null) { player.sendMessage(Component.text("Player not found!", NamedTextColor.RED)); return true; }
-                plugin.getAddictionManager().resetPlayer(target.getUniqueId());
+                plugin.getSweetToothManager().resetPlayer(target.getUniqueId());
                 player.sendMessage(Component.text("Reset ", NamedTextColor.GREEN)
                         .append(Component.text(target.getName(), NamedTextColor.WHITE))
-                        .append(Component.text("'s addiction.", NamedTextColor.GREEN)));
-                target.sendMessage(Component.text("Your addiction has been reset by an admin.", NamedTextColor.GREEN));
+                        .append(Component.text("'s sweet tooth.", NamedTextColor.GREEN)));
+                target.sendMessage(Component.text("Your sweet tooth has been reset by an admin.", NamedTextColor.GREEN));
                 return true;
             }
             if (args.length == 5 && args[1].equalsIgnoreCase("set")) {
                 Player target = Bukkit.getPlayer(args[2]);
                 if (target == null) { player.sendMessage(Component.text("Player not found!", NamedTextColor.RED)); return true; }
-                String drug = args[3];
-                if (!plugin.getSettingsManager().getDrugNames().contains(drug)) {
-                    player.sendMessage(Component.text("Unknown drug: ", NamedTextColor.RED).append(Component.text(drug, NamedTextColor.WHITE)));
+                String candy = args[3];
+                if (!plugin.getSettingsManager().getCandyNames().contains(candy)) {
+                    player.sendMessage(Component.text("Unknown candy: ", NamedTextColor.RED).append(Component.text(candy, NamedTextColor.WHITE)));
                     return true;
                 }
                 try {
                     double amount = Double.parseDouble(args[4]);
-                    plugin.getAddictionManager().setScore(target.getUniqueId(), drug, amount);
+                    plugin.getSweetToothManager().setScore(target.getUniqueId(), candy, amount);
                     player.sendMessage(Component.text("Set ", NamedTextColor.GREEN)
                             .append(Component.text(target.getName(), NamedTextColor.WHITE))
                             .append(Component.text("'s ", NamedTextColor.GREEN))
-                            .append(Component.text(drug, NamedTextColor.WHITE))
-                            .append(Component.text(" addiction to ", NamedTextColor.GREEN))
+                            .append(Component.text(candy, NamedTextColor.WHITE))
+                            .append(Component.text(" sweet tooth to ", NamedTextColor.GREEN))
                             .append(Component.text(String.valueOf(amount), NamedTextColor.WHITE))
                             .append(Component.text(".", NamedTextColor.GREEN)));
-                    target.sendMessage(Component.text("An admin has modified your " + drug + " addiction.", NamedTextColor.RED));
+                    target.sendMessage(Component.text("An admin has modified your " + candy + " sweet tooth.", NamedTextColor.RED));
                 } catch (NumberFormatException e) {
                     player.sendMessage(Component.text("Invalid amount!", NamedTextColor.RED));
                 }
@@ -168,37 +133,37 @@ public class MainCommand implements CommandExecutor {
         }
 
         if (args[0].equalsIgnoreCase("reset") && args.length == 2) {
-            if (!sender.hasPermission("akitosdrugs.admin.addiction")) { sender.sendMessage(Component.text("No permission!", NamedTextColor.RED)); return true; }
+            if (!sender.hasPermission("akitoscandy.admin.sweettooth")) { sender.sendMessage(Component.text("No permission!", NamedTextColor.RED)); return true; }
             Player target = Bukkit.getPlayer(args[1]);
             if (target == null) { sender.sendMessage(Component.text("Player not found!", NamedTextColor.RED)); return true; }
-            plugin.getAddictionManager().resetPlayer(target.getUniqueId());
+            plugin.getSweetToothManager().resetPlayer(target.getUniqueId());
             sender.sendMessage(Component.text("Reset ", NamedTextColor.GREEN)
                     .append(Component.text(target.getName(), NamedTextColor.WHITE))
-                    .append(Component.text("'s addiction.", NamedTextColor.GREEN)));
-            target.sendMessage(Component.text("Your addiction has been reset by an admin.", NamedTextColor.GREEN));
+                    .append(Component.text("'s sweet tooth.", NamedTextColor.GREEN)));
+            target.sendMessage(Component.text("Your sweet tooth has been reset by an admin.", NamedTextColor.GREEN));
             return true;
         }
 
         if (args[0].equalsIgnoreCase("set") && args.length == 4) {
-            if (!sender.hasPermission("akitosdrugs.admin.addiction")) { sender.sendMessage(Component.text("No permission!", NamedTextColor.RED)); return true; }
+            if (!sender.hasPermission("akitoscandy.admin.sweettooth")) { sender.sendMessage(Component.text("No permission!", NamedTextColor.RED)); return true; }
             Player target = Bukkit.getPlayer(args[1]);
             if (target == null) { sender.sendMessage(Component.text("Player not found!", NamedTextColor.RED)); return true; }
-            String drug = args[2];
-            if (!plugin.getSettingsManager().getDrugNames().contains(drug)) {
-                sender.sendMessage(Component.text("Unknown drug: ", NamedTextColor.RED).append(Component.text(drug, NamedTextColor.WHITE)));
+            String candy = args[2];
+            if (!plugin.getSettingsManager().getCandyNames().contains(candy)) {
+                sender.sendMessage(Component.text("Unknown candy: ", NamedTextColor.RED).append(Component.text(candy, NamedTextColor.WHITE)));
                 return true;
             }
             try {
                 double amount = Double.parseDouble(args[3]);
-                plugin.getAddictionManager().setScore(target.getUniqueId(), drug, amount);
+                plugin.getSweetToothManager().setScore(target.getUniqueId(), candy, amount);
                 sender.sendMessage(Component.text("Set ", NamedTextColor.GREEN)
                         .append(Component.text(target.getName(), NamedTextColor.WHITE))
                         .append(Component.text("'s ", NamedTextColor.GREEN))
-                        .append(Component.text(drug, NamedTextColor.WHITE))
-                        .append(Component.text(" addiction to ", NamedTextColor.GREEN))
+                        .append(Component.text(candy, NamedTextColor.WHITE))
+                        .append(Component.text(" sweet tooth to ", NamedTextColor.GREEN))
                         .append(Component.text(String.valueOf(amount), NamedTextColor.WHITE))
                         .append(Component.text(".", NamedTextColor.GREEN)));
-                target.sendMessage(Component.text("An admin has modified your " + drug + " addiction.", NamedTextColor.RED));
+                target.sendMessage(Component.text("An admin has modified your " + candy + " sweet tooth.", NamedTextColor.RED));
             } catch (NumberFormatException e) {
                 sender.sendMessage(Component.text("Invalid amount!", NamedTextColor.RED));
             }
@@ -211,17 +176,16 @@ public class MainCommand implements CommandExecutor {
 
     private void sendHelp(CommandSender sender) {
         sender.sendMessage(Component.text("--- ", NamedTextColor.DARK_GRAY)
-                .append(Component.text("Akito's Drugs", NamedTextColor.AQUA))
+                .append(Component.text("Akito's Candy", NamedTextColor.AQUA))
                 .append(Component.text(" ---", NamedTextColor.DARK_GRAY)));
-        sendHelpLine(sender, "/ad reload", "Reload config");
-        sendHelpLine(sender, "/ad drugs", "Open drug menu");
-        sendHelpLine(sender, "/ad give <player> <drug> [amount]", "Give a drug item");
-        sendHelpLine(sender, "/ad migrate [world]", "Migrate legacy lore-only drug items in loaded chunks");
-        sendHelpLine(sender, "/ad addiction <player>", "View addiction");
-        sendHelpLine(sender, "/ad addiction reset <player>", "Reset addiction");
-        sendHelpLine(sender, "/ad addiction set <player> <drug> <amount>", "Set addiction");
-        sendHelpLine(sender, "/ad reset <player>", "Reset addiction (shortcut)");
-        sendHelpLine(sender, "/ad set <player> <drug> <amount>", "Set addiction (shortcut)");
+        sendHelpLine(sender, "/candy reload", "Reload config");
+        sendHelpLine(sender, "/candy menu", "Open candy menu");
+        sendHelpLine(sender, "/candy give <player> <candy> [amount]", "Give a candy item");
+        sendHelpLine(sender, "/candy sweettooth <player>", "View sweet tooth");
+        sendHelpLine(sender, "/candy sweettooth reset <player>", "Reset sweet tooth");
+        sendHelpLine(sender, "/candy sweettooth set <player> <candy> <amount>", "Set sweet tooth");
+        sendHelpLine(sender, "/candy reset <player>", "Reset sweet tooth (shortcut)");
+        sendHelpLine(sender, "/candy set <player> <candy> <amount>", "Set sweet tooth (shortcut)");
     }
 
     private void sendHelpLine(CommandSender sender, String usage, String description) {

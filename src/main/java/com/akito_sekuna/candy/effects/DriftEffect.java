@@ -1,7 +1,7 @@
-package com.akito_sekuna.drugs.effects;
+package com.akito_sekuna.candy.effects;
 
-import com.akito_sekuna.drugs.Main;
-import com.akito_sekuna.drugs.managers.DissociationStore;
+import com.akito_sekuna.candy.Main;
+import com.akito_sekuna.candy.managers.DriftStore;
 import io.papermc.paper.datacomponent.item.ResolvableProfile;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -21,13 +21,13 @@ import java.util.UUID;
 
 /**
  * Sends the player out of their body: inventory put away, adventure mode, invisible, with
- * a mannequin left behind. The inventory lives in DissociationStore's file for the whole
+ * a mannequin left behind. The inventory lives in DriftStore's file for the whole
  * effect, so it survives a disconnect or restart. The timer keeps running while the player
  * is offline. If they return before it ends they carry on, otherwise they are restored on
  * join. The record is dropped after the player has been online for RECORD_KEEP_SECONDS
  * since getting their inventory back.
  */
-public class DissociationEffect {
+public class DriftEffect {
 
     private static final int RECORD_KEEP_SECONDS = 60;
 
@@ -36,27 +36,27 @@ public class DissociationEffect {
 
     private static final Map<UUID, Session> sessions = new HashMap<>();
 
-    private static DissociationStore store() {
-        return Main.getInstance().getDissociationStore();
+    private static DriftStore store() {
+        return Main.getInstance().getDriftStore();
     }
 
-    private static boolean isDissociated(UUID uuid) {
+    private static boolean isDrifting(UUID uuid) {
         return store().has(uuid) && !store().isRestored(uuid);
     }
 
     public static void activate(Player user, int durationTicks) {
         UUID uuid = user.getUniqueId();
-        if (isDissociated(uuid)) return;
+        if (isDrifting(uuid)) return;
 
         // activation flash
         user.addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, 40, 1, false, false));
         user.sendActionBar(Component.text("You feel yourself leaving your body...", NamedTextColor.AQUA));
 
-        // delay actual dissociation by 1 second (blindness flash first)
+        // delay actual drift by 1 second (blindness flash first)
         Bukkit.getScheduler().runTaskLater(Main.getInstance(), () -> {
             // Looked up again: the player may have left, or left and come back, in that second.
             Player player = Bukkit.getPlayer(uuid);
-            if (player == null || player.isDead() || isDissociated(uuid)) return;
+            if (player == null || player.isDead() || isDrifting(uuid)) return;
 
             // Saved here rather than on use, so items picked up during the flash are kept too.
             Location origin = player.getLocation();
@@ -107,7 +107,7 @@ public class DissociationEffect {
     }
 
     public static void suspendAll() {
-        new ArrayList<>(sessions.keySet()).forEach(DissociationEffect::suspend);
+        new ArrayList<>(sessions.keySet()).forEach(DriftEffect::suspend);
     }
 
     private static void begin(Player player, Location origin, ItemStack[] armor, ItemStack offhand, int ticks) {
@@ -163,7 +163,7 @@ public class DissociationEffect {
             restore(player);
             return;
         }
-        player.sendActionBar(Component.text("Dissociated ", NamedTextColor.AQUA)
+        player.sendActionBar(Component.text("Drifting ", NamedTextColor.AQUA)
                 .append(Component.text("[" + remaining + "s remaining]", NamedTextColor.GRAY)));
     }
 
@@ -179,7 +179,7 @@ public class DissociationEffect {
         } catch (RuntimeException e) {
             suspend(uuid);
             Main.getInstance().getLogger().severe("Could not read the saved inventory of " + player.getName()
-                    + " (" + uuid + "), its record stays in dissociation-tmp.yml: " + e);
+                    + " (" + uuid + "), its record stays in drift-tmp.yml: " + e);
             player.sendMessage(Component.text("Your items could not be returned. Please contact an admin.", NamedTextColor.RED));
             return;
         }
